@@ -25,3 +25,14 @@ jobs:
       - run: npm run release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # electron-builder uploads to a draft; tag it and make it the latest
+      # release so installed apps see the update.
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          git tag "v$V" && git push origin "v$V" || echo "tag v$V already there"
+          gh release edit "v$V" --draft=false --latest
+          gh release view "v$V"
