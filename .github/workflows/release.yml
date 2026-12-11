@@ -22,11 +22,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Remove the broken first release (one-off)
+      # Make the draft first, so both installers upload to the same release.
+      - name: Create the draft release
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release delete v1.0.0 --yes --cleanup-tag || true
+        run: |
+          V=$(node -p "require('./package.json').version")
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --draft --title "Team Desk $V" --notes "Team Desk $V"
       - run: npm run release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
