@@ -1,7 +1,7 @@
 {
   "name": "team-desk",
   "productName": "Team Desk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Team Desk: outbound team supervisor app (desktop version, works offline)",
   "main": "main.js",
   "author": "Edward Malongo",
