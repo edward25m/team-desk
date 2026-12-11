@@ -1,0 +1,65 @@
+{
+  "name": "team-desk",
+  "productName": "Team Desk",
+  "version": "1.0.0",
+  "description": "Team Desk: outbound team supervisor app (desktop version, works offline)",
+  "main": "main.js",
+  "author": "Edward Malongo",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "prepare-app": "node scripts/prepare.js",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --win --publish never",
+    "release": "npm run prepare-app && electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "xlsx-js-style": "1.2.0"
+  },
+  "build": {
+    "appId": "mw.tnm.teamdesk",
+    "productName": "Team Desk",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Team Desk",
+      "artifactName": "Team-Desk-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Team-Desk-portable-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "edward25m",
+        "repo": "team-desk",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

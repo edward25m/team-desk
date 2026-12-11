@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team Desk</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23eeeafd'/%3E%3Cg fill='none' stroke='%236d5ce8' stroke-width='4.5' stroke-linecap='round'%3E%3Ccircle cx='26' cy='24' r='8'/%3E%3Cpath d='M12 48c1-8 7-12 14-12s13 4 14 12'/%3E%3Cpath d='M38 17a8 8 0 0 1 0 15'/%3E%3Cpath d='M44 37c4 2 7 6 8 11'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="Team Desk is a supervisor's work app for running an outbound call centre team: daily roll call, leave and sick records, campaigns and scheduling, Microsoft Forms responses, agent performance and period reports, targets, overtime, callbacks and charts. It looks like a clean office dashboard with tabs, tables and simple bar charts, and has a built-in assistant. Also called a team management tool, attendance tracker or call centre KPI app.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, practical work tool for a busy supervisor
+   IDEA: a metro line of the working day — tabs are stations
+   PICTURE: the live working thing itself (today's roll call, tables)
+   COLOUR and TYPE: Day Planner teal-green lead, lavender (from the icon) support, amber accent; Bricolage + Figtree
+   LAYOUT: top bar + tab rail, one column of cards, tables that scroll on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0f161c);--card:light-dark(#fff,#16212a);--ink:light-dark(#15212b,#e6edf2);--mut:light-dark(#5b6b78,#93a3b0);--line:light-dark(#dde3e8,#26343f);--g:light-dark(#0d6e6e,#4fbdb4);--gd:light-dark(#0a5858,#7fd6cf);--gs:light-dark(#e1f0ef,#163533);--b:light-dark(#6d5ce8,#a99bff);--bs:light-dark(#eeeafd,#262145);--a:#ffb400;--as:light-dark(#fff4d6,#3a2e0c);--r:light-dark(#c62828,#ff7b7b);--rs:light-dark(#fde8e8,#3a1717);--gr:light-dark(#eceff1,#232933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0 0 .4em;text-wrap:balance}h2{font-size:22px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-height:40px}
+textarea{width:100%;min-height:90px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:40px;font-weight:600}
+button:hover{border-color:var(--g)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:1px}
+button.p{background:var(--g);border-color:var(--g);color:var(--card)}button.s{padding:4px 10px;min-height:32px;font-size:14px}button.x{border-color:transparent;background:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:700;color:var(--mut);white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);flex-wrap:wrap}
+.logo{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:700;font-size:21px;display:flex;align-items:center;gap:10px}.logo svg{width:34px;height:34px;flex:none}
+.bar .sp{flex:1}#saveSt{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:2px;overflow-x:auto;padding:0 max(3vw,14px);position:relative}
+.tabs::before{content:"";position:absolute;left:max(3vw,14px);right:max(3vw,14px);bottom:0;height:3px;background:var(--line)}
+.tabs button{border:0;border-radius:0;background:none;padding:10px 14px 12px;white-space:nowrap;color:var(--mut);position:relative;flex:none}
+.tabs button.on{color:var(--ink)}.tabs button.on{color:var(--g);font-weight:700}.tabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;background:var(--g);border-radius:3px}
+main{max-width:1240px;margin:0 auto;padding:18px max(3vw,14px) 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.end{justify-content:flex-end}.grow{flex:1}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.mut{color:var(--mut)}.sm{font-size:13px}.b{font-weight:700}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;background:var(--gr);white-space:nowrap}
+.pill.g{background:var(--gs);color:var(--gd)}.pill.a{background:var(--as)}.pill.r{background:var(--rs);color:var(--r)}.pill.b{background:var(--bs);color:var(--b)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:36px}.seg button.on{background:var(--g);color:var(--card)}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rc .seg button{padding:4px 9px;font-size:13px;min-height:34px}
+.bub{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--r);color:#fff;font-size:12px;font-weight:800;padding:0 5px;margin-left:4px}
+td.away{background:var(--gr);color:var(--mut)}td.late{background:var(--as)}
+.hb{display:grid;grid-template-columns:minmax(80px,38%) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:4px 0}.hb .t{background:var(--gr);border-radius:4px;height:18px;overflow:hidden}.hb .f{height:100%;background:var(--b);border-radius:4px}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:4vh 12px;overflow:auto}.dlg.on{display:flex}
+.dlg>div{background:var(--card);border-radius:14px;padding:18px;width:min(760px,100%);box-shadow:0 20px 60px rgb(0 0 0/.3)}
+.fl{display:grid;gap:4px;font-size:14px;font-weight:600}.fl input,.fl select{font-weight:400}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.empty{padding:22px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90vw}
+.warn{background:var(--as);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow:auto;margin:10px 0}.msg{padding:8px 12px;border-radius:10px;white-space:pre-wrap}.msg.u{background:var(--bs);align-self:flex-end;max-width:85%}.msg.c{background:var(--gr)}
+.camp{border:1px solid var(--line);border-left:5px solid var(--g);border-radius:10px;padding:12px}.camp.sch{border-left-color:var(--a)}.camp.pau{border-left-color:var(--mut)}
+.tgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);align-items:start}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+.rcall h2{font-size:19px}.rcall .rc{font-size:13px;padding:5px 0}
+.rcall .seg button{padding:2px 7px;font-size:12px;min-height:28px;font-weight:600}
+.rcx{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
+.rcx input,.rcx select{min-height:30px;padding:3px 7px;font-size:13px}.rcx input[type=text]{flex:1;min-width:160px}
+.dn textarea{min-height:110px;font-size:14px}
+.dnav{display:flex;align-items:center;gap:4px;position:relative}.dnav button{min-height:30px;padding:2px 9px}
+.hidepick{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0;pointer-events:none;left:50%;bottom:0}
+.lcal{border-collapse:collapse;width:auto;font-size:12px}
+.lcal th,.lcal td{border:1px solid var(--line);padding:3px 0;text-align:center;min-width:26px}
+.lcal th{color:var(--mut);font-weight:700;line-height:1.1}.lcal th small{font-weight:500;font-size:10px}
+.lcal td.nm,.lcal th.nm{text-align:left;padding:3px 8px;white-space:nowrap;position:sticky;left:0;background:var(--card);z-index:1;min-width:120px}
+.lcal .we{background:var(--gr)}.lcal .td{outline:2px solid var(--g);outline-offset:-2px}
+.lcal td.lv{font-weight:800;cursor:pointer}.lcal td.up{opacity:.55}
+.k-A{background:var(--bs);color:var(--b)}.k-S{background:var(--rs);color:var(--r)}.k-C{background:var(--as)}.k-E{background:var(--gs);color:var(--gd)}.k-M{background:light-dark(#e3f0ff,#16263a);color:light-dark(#1d5fa8,#8cc1ff)}.k-L{background:var(--gr)}
+.ltop,.ctop{display:grid;gap:16px;align-items:start}.ltop{grid-template-columns:minmax(0,1fr) minmax(280px,360px)}.ctop{grid-template-columns:minmax(260px,360px) minmax(0,1fr)}
+@media(max-width:760px){.ltop,.ctop{grid-template-columns:1fr}}
+.mini h3{margin-bottom:8px}.mini .fl{font-size:13px}.mini input,.mini select{min-height:34px;padding:4px 8px;font-size:14px}
+.help h3{margin-top:18px}.help p,.help li{max-width:75ch}
+@media(max-width:600px){.hide-s{display:none}.rc{grid-template-columns:1fr}}
+</style>
+<div class="top">
+ <div class="bar"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#eeeafd"/><g fill="none" stroke="#6d5ce8" stroke-width="4.5" stroke-linecap="round"><circle cx="26" cy="24" r="8"/><path d="M12 48c1-8 7-12 14-12s13 4 14 12"/><path d="M38 17a8 8 0 0 1 0 15"/><path d="M44 37c4 2 7 6 8 11"/></g></svg>Team Desk</div><span id="today" class="mut sm"></span><span class="sp"></span><span id="saveSt">Loading…</span><span id="deskBtn"></span><button id="askBtn" class="s">✦ Ask Claude</button><button id="helpBtn" class="s">? Help</button></div>
+ <nav class="tabs" id="tabs"></nav>
+</div>
+<main id="main"><div class="empty">Loading Team Desk…</div></main>
+<div class="dlg" id="dlg"><div id="dlgIn"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script>
+{
+/* ================= core helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const TODAY=()=>ymd(new Date());
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fD=s=>{const d=pd(s);return `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`};
+const fDs=s=>{const d=pd(s);return `${DN[d.getDay()].slice(0,2)} ${d.getDate()} ${MN[d.getMonth()]}`};
+const fDy=s=>{const d=pd(s);return `${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`};
+const rangeLbl=(a,b)=>{const x=pd(a),y=pd(b);return `${x.getDate()} ${MN[x.getMonth()]}${x.getFullYear()!==y.getFullYear()?' '+x.getFullYear():''}-${y.getDate()} ${MN[y.getMonth()]} ${y.getFullYear()}`};
+const hm=min=>{if(min==null||isNaN(min))return '';min=Math.round(min);return `${Math.floor(min/60)}h${pad(min%60)}m`};
+const ms2=sec=>{if(sec==null||isNaN(sec))return '';sec=Math.round(sec);return sec>=60?`${Math.floor(sec/60)}m${pad(sec%60)}s`:`${sec}s`};
+const clk=t=>{if(t==null)return '';const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const minOfDay=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)};
+const normPhone=p=>{const d=String(p??'').replace(/\D/g,'');return d.length>=9?d.slice(-9):d};
+const normName=s=>String(s??'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+
+/* ================= state ================= */
+const DEF_CFG={start:'08:00',grace:5,lunchFrom:'12:00',lunchTo:'13:00',endTime:'17:00',annualDays:24,monthlyDay:24,leadsPerDay:3,
+ holidays:[{date:'2026-01-01',name:"New Year's Day"},{date:'2026-01-15',name:'John Chilembwe Day'},{date:'2026-03-03',name:"Martyrs' Day"},{date:'2026-03-20',name:'Eid al-Fitr (check date)'},{date:'2026-04-03',name:'Good Friday'},{date:'2026-04-06',name:'Easter Monday'},{date:'2026-05-01',name:'Labour Day'},{date:'2026-05-14',name:'Kamuzu Day'},{date:'2026-07-06',name:'Independence Day'},{date:'2026-10-15',name:"Mother's Day"},{date:'2026-12-25',name:'Christmas Day'},{date:'2026-12-28',name:'Boxing Day (observed)'}]};
+const S={agents:[],camps:[],links:[],cfg:{...DEF_CFG},plan:{},targets:[],leave:[],att:{},notes:{},ot:[],conv:[],leads:[],cbSeen:{}};
+const DOCS={main:['agents','camps','links','cfg','plan','targets'],leave:['leave'],att:['att'],notes:['notes'],ot:['ot'],results:['conv','leads','cbSeen']};
+let DB=null,ready=false,dirty={};
+const R={};// campId -> rows (loaded lazily)
+const KINDS=['Annual','Sick','Compassionate','Educational','Maternity'];
+const LK={Annual:'A',Sick:'S',Compassionate:'C',Educational:'E',Maternity:'M'};
+const ENT_DEF={Annual:20,Compassionate:5,Educational:10};
+const entOf=k=>{const e=S.cfg.ent||{};return e[k]!=null&&e[k]!==''?+e[k]:ENT_DEF[k]};
+const ANNUALISH=['Annual','Leave (type not recorded)','Leave','Other'];
+
+async function boot(){
+ render();
+ let to=setTimeout(()=>{if(!ready){setSave('Could not reach your saved data. Working offline in this browser.');localLoad();ready=true;render()}},10000);
+ try{
+  DB=await claude.use('db');
+  if(!DB){clearTimeout(to);setSave('Saving only in this browser');localLoad();ready=true;render();return}
+  const keys=Object.keys(DOCS);
+  const snaps=await Promise.all(keys.map(k=>DB.doc('td/'+k).get()));
+  clearTimeout(to);
+  snaps.forEach((sn,i)=>{if(sn.exists){const d=sn.data();for(const f of DOCS[keys[i]])if(d[f]!==undefined)S[f]=JSON.parse(JSON.stringify(d[f]))}});
+  S.cfg={...DEF_CFG,...S.cfg};
+  try{const s=await DB.doc('td/stamps').get();if(s.exists)ST=s.data().st||{}}catch(e){}
+  LAST=allItems(S);
+  ready=true;setSave(IS_APP?'Saved on this PC':'Saved');render();
+ }catch(e){clearTimeout(to);setSave('Saving only in this browser ('+(e.message||'db unavailable')+')');localLoad();ready=true;render()}
+}
+function localLoad(){try{const j=localStorage.getItem('teamdesk');if(j){Object.assign(S,JSON.parse(j));S.cfg={...DEF_CFG,...S.cfg}}}catch(e){}LAST=allItems(S)}
+
+/* ===== change stamps: each record remembers when it last changed, so the
+   Claude version and the desktop app can be matched record by record ===== */
+const IS_APP=!!window.TD_APP;
+const ARRF=['agents','camps','links','targets','leave','ot','conv','leads'];
+let ST={},LAST={};
+function itemsOf(f,v){const o={};if(ARRF.includes(f)){for(const x of v||[])if(x&&x.id)o[f+'|'+x.id]=JSON.stringify(x)}else if(f==='att'){for(const d in v||{})for(const a in v[d]||{})o['att|'+d+'|'+a]=JSON.stringify(v[d][a])}else{for(const k in v||{})o[f+'|'+k]=JSON.stringify(v[k])}return o}
+function allItems(src){const o={};for(const k in DOCS)for(const f of DOCS[k])Object.assign(o,itemsOf(f,src[f]));return o}
+function stampAll(){const now=Date.now(),cur=allItems(S);let ch=false;for(const k in cur)if(cur[k]!==LAST[k]){ST[k]=now;ch=true}for(const k in LAST)if(!(k in cur)){ST[k]=-now;ch=true}LAST=cur;return ch}
+function fromItems(f,map){if(ARRF.includes(f))return Object.values(map);const o={};for(const k in map){const p=k.split('|');if(f==='att')(o[p[1]]||={})[p[2]]=map[k];else o[p.slice(1).join('|')]=map[k]}return o}
+function setSave(t){$('#saveSt').textContent=t}
+let saveT=null;
+function save(...docs){for(const d of docs)dirty[d]=1;setSave('Saving…');clearTimeout(saveT);saveT=setTimeout(flush,700)}
+let flushing=false;
+async function flush(){
+ if(flushing){saveT=setTimeout(flush,500);return}flushing=true;
+ const ds=Object.keys(dirty);dirty={};
+ try{
+  const ch=ready?stampAll():false;
+  if(DB){for(const d of ds){const o={};for(const f of DOCS[d])o[f]=S[f];await DB.doc('td/'+d).set(JSON.parse(JSON.stringify(o)))}if(ch)await DB.doc('td/stamps').set({st:ST})}
+  else{const o={};for(const k in DOCS)for(const f of DOCS[k])o[f]=S[f];localStorage.setItem('teamdesk',JSON.stringify(o))}
+  setSave('Saved '+clk(Date.now()));
+ }catch(e){setSave('Not saved: '+(e.message||e));for(const d of ds)dirty[d]=1}
+ flushing=false;
+}
+async function flushNow(){clearTimeout(saveT);while(flushing)await new Promise(r=>setTimeout(r,150));await flush()}
+
+/* ================= responses storage ================= */
+const CHUNK=300;
+async function loadResp(cid){
+ if(R[cid])return R[cid];
+ const c=campById(cid);if(!c||!c.meta||!c.meta.chunks){R[cid]=[];return R[cid]}
+ let rows=[];
+ if(DB){const sn=await Promise.all(Array.from({length:c.meta.chunks},(_,i)=>DB.doc(`resp/${cid}_${i}`).get()));for(const s of sn)if(s.exists)rows=rows.concat(JSON.parse(s.data().rows||'[]'))}
+ else{try{rows=JSON.parse(localStorage.getItem('td_resp_'+cid)||'[]')}catch(e){}}
+ R[cid]=rows;return rows;
+}
+async function saveResp(cid){
+ const rows=R[cid]||[],c=campById(cid),n=Math.ceil(rows.length/CHUNK);
+ if(DB){for(let i=0;i<n;i++)await DB.doc(`resp/${cid}_${i}`).set({rows:JSON.stringify(rows.slice(i*CHUNK,(i+1)*CHUNK))})}
+ else{try{localStorage.setItem('td_resp_'+cid,JSON.stringify(rows))}catch(e){toast('Browser storage full: download a backup')}}
+ c.meta.chunks=n;metaFrom(c,rows);save('main');
+}
+function metaFrom(c,rows){
+ const m=c.meta;m.count=rows.length;
+ if(rows.length){let a=Infinity,b=-Infinity;const ag=new Set();for(const r of rows){if(r[4]<a)a=r[4];if(r[4]>b)b=r[4];if(r[1])ag.add(r[1])}m.first=ymd(new Date(a));m.last=ymd(new Date(b));m.agents=[...ag]}
+}
+const campById=id=>S.camps.find(c=>c.id===id);
+const agentById=id=>S.agents.find(a=>a.id===id);
+// row = [id, agentRaw, phone, startMs, endMs, reached(1/0/null), survey(1/0/null), answers[]]
+let agMap=null;
+function agentOf(raw){
+ if(!raw)return null;if(!agMap)agMap={};if(raw in agMap)return agMap[raw];
+ const n=normName(raw);let hit=null;
+ for(const a of S.agents){if((a.aliases||[]).some(x=>normName(x)===n)){hit=a.id;break}}
+ if(!hit)for(const a of S.agents){const an=normName(a.name);if(an&&(n===an||n.split(' ').includes(an)||n.startsWith(an+' ')||an.split(' ').every(w=>n.split(' ').includes(w)))){hit=a.id;break}}
+ agMap[raw]=hit;return hit;
+}
+const resetAg=()=>{agMap=null};
+
+/* ================= attendance ================= */
+const isHol=s=>S.cfg.holidays.find(h=>h.date===s);
+const isWork=s=>{const d=pd(s).getDay();return d>0&&d<6&&!isHol(s)};
+function workDays(a,b){const o=[];for(let s=a;s<=b;s=addD(s,1))if(isWork(s))o.push(s);return o}
+function endAfter(f,n){let d=f,c=0,last=f;for(let i=0;i<800&&c<n;i++){if(isWork(d)){c++;last=d}d=addD(d,1)}return last}
+function nextWork(s){let d=addD(s,1);for(let i=0;i<30&&!isWork(d);i++)d=addD(d,1);return d}
+function kindUsed(aid,kinds,year){const y0=`${year}-01-01`,y1=`${year}-12-31`;return S.leave.filter(l=>l.agent===aid&&kinds.includes(l.kind)&&l.to>=y0&&l.from<=y1).reduce((t,l)=>t+workDays(l.from>y0?l.from:y0,l.to<y1?l.to:y1).length,0)}
+function entFor(a,kind,year){const e=entOf(kind);if(e==null)return null;if(kind!=='Annual')return e;const y0=`${year}-01-01`,y1=`${year}-12-31`;const st=a.start&&a.start>y0?a.start:y0;if(st>y1)return 0;const frac=(pd(y1)-pd(st)+864e5)/(pd(y1)-pd(y0)+864e5);return Math.round(e*Math.min(1,frac)*2)/2}
+function leaveOn(aid,s){return S.leave.find(l=>l.agent===aid&&l.from<=s&&l.to>=s)}
+function status(aid,s){// Holiday | Sick | Leave | Absent | Late | In | ''
+ if(isHol(s))return 'Holiday';const l=leaveOn(aid,s);if(l&&isWork(s))return l.kind==='Sick'?'Sick':'Leave';
+ const r=(S.att[s]||{})[aid];return r?(typeof r==='string'?r:r.st):'';
+}
+const away=st=>['Holiday','Sick','Leave','Absent'].includes(st);
+function activeAgents(s){return S.agents.filter(a=>!a.left&&(!a.start||a.start<=s)&&(!a.end||a.end>=s))}
+function latesInMonth(aid,ym){let n=0;for(const d in S.att)if(d.startsWith(ym)){const r=S.att[d][aid];if(r&&(r==='Late'||r.st==='Late'))n++}return n}
+function leaveDays(l){return workDays(l.from,l.to).length}
+function leaveBalance(a,year){const ent=entFor(a,'Annual',year)||0,used=kindUsed(a.id,ANNUALISH,year);return {ent,used,left:ent-used,sick:kindUsed(a.id,['Sick'],year)}}
+function leaveBalanceOld(a,year){
+ const y0=`${year}-01-01`,y1=`${year}-12-31`;let ent=+S.cfg.annualDays||0;
+ const st=a.start&&a.start>y0?a.start:y0;const frac=(pd(y1)-pd(st))/(pd(y1)-pd(y0)+864e5);ent=Math.round(ent*Math.min(1,frac+1/365)*2)/2;
+ let used=0;for(const l of S.leave)if(l.agent===a.id&&l.kind!=='Sick'&&l.kind!=='Unpaid')used+=workDays(l.from>y0?l.from:y0,l.to<y1?l.to:y1).length;
+ const sick=S.leave.filter(l=>l.agent===a.id&&l.kind==='Sick').reduce((t,l)=>t+workDays(l.from>y0?l.from:y0,l.to<y1?l.to:y1).length,0);
+ return {ent,used,left:ent-used,sick};
+}
+
+/* ================= metrics ================= */
+const T2m=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+(m||0)};
+function lunchOverlap(a,b){const L0=T2m(S.cfg.lunchFrom),L1=T2m(S.cfg.lunchTo);return Math.max(0,Math.min(b,L1)-Math.max(a,L0))}
+function campsIn(a,b){return S.camps.filter(c=>{const f=(c.meta&&c.meta.first)||c.start,l=(c.meta&&c.meta.last)||c.end||TODAY();return f&&f<=b&&l>=a})}
+async function metrics(a,b,campIds){
+ const cs=(campIds?campIds.map(campById).filter(Boolean):campsIn(a,b)).filter(c=>c.meta&&c.meta.count);
+ for(const c of cs)await loadResp(c.id);
+ const D={};// D[aid][day] = stats
+ const t0=pd(a).getTime(),t1=pd(addD(b,1)).getTime();
+ for(const c of cs)for(const r of R[c.id]){
+  const end=r[4];if(end<t0||end>=t1)continue;const aid=agentOf(r[1]);if(!aid)continue;
+  let st=r[3]||end;if(end-st>30*60000||st>end)st=end;
+  const day=ymd(new Date(end));const o=((D[aid]||={})[day]||={calls:0,ph:{},re:{},surv:0,aht:[],tm:[],camps:new Set()});
+  o.calls++;o.camps.add(c.id);const k=c.id;const p=r[2]||('row'+r[0]);(o.ph[k]||=new Set()).add(p);if(r[5]===1)(o.re[k]||=new Set()).add(p);
+  if(r[6]===1)o.surv++;if(end-st>0)o.aht.push((end-st)/1000);o.tm.push([st,end]);
+ }
+ const out={};
+ for(const aid in D){out[aid]={};for(const day in D[aid]){const o=D[aid][day];
+  const called=Object.values(o.ph).reduce((t,s)=>t+s.size,0),reached=Object.values(o.re).reduce((t,s)=>t+s.size,0);
+  o.tm.sort((x,y)=>x[0]-y[0]);const fs=minOfDay(o.tm[0][0]),le=Math.max(...o.tm.map(x=>x[1]));const lm=minOfDay(le);
+  const first=Math.min(...o.tm.map(x=>x[1]));
+  let brk=0,mx=o.tm[0][1];for(let i=1;i<o.tm.length;i++){const g0=minOfDay(mx),g1=minOfDay(o.tm[i][0]);if(g1-g0>=10)brk+=(g1-g0)-lunchOverlap(g0,g1);if(o.tm[i][1]>mx)mx=o.tm[i][1]}
+  const ton=Math.max(0,(lm-fs)-lunchOverlap(fs,lm));
+  const leads=S.leads.filter(l=>l.agent===aid&&l.date===day).length;
+  const conv=S.conv.filter(x=>x.agent===aid&&x.date===day).reduce((t,x)=>t+(+x.count||0),0);
+  out[aid][day]={calls:o.calls,called,reached,rate:pct(reached,called),aht:o.aht.length?o.aht.reduce((t,x)=>t+x,0)/o.aht.length:null,ton,cph:ton?Math.round(o.calls/(ton/60)*10)/10:0,brk,surv:o.surv,leads,conv,first,last:le,camps:[...o.camps]};
+ }}
+ return {data:out,camps:cs};
+}
+
+/* ================= Excel + downloads ================= */
+const GREEN='00A05A';
+function sheet(title,dates,blocks){
+ // blocks: [{head:[...], rows:[[...]], note:'...', title:'...'}]
+ const aoa=[[title],[dates],[]];const st=[];const merges=[];
+ st.push([0,{font:{bold:true,sz:14}}]);
+ for(const b of blocks){
+  if(b.title){st.push([aoa.length,{font:{bold:true,sz:12}}]);aoa.push([b.title])}
+  if(b.note){st.push([aoa.length,{font:{italic:true,color:{rgb:'555555'}}}]);aoa.push([b.note])}
+  if(b.head){st.push([aoa.length,{font:{bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:GREEN}},alignment:{wrapText:true,vertical:'center'}},b.head.length]);aoa.push(b.head)}
+  for(const r of b.rows||[])aoa.push(r);aoa.push([]);
+ }
+ const ws=XLSX.utils.aoa_to_sheet(aoa);
+ for(const [r,s,n] of st){const cols=n||1;for(let c=0;c<cols;c++){const a=XLSX.utils.encode_cell({r,c});if(!ws[a])ws[a]={t:'s',v:''};ws[a].s=s}}
+ const w=[];aoa.forEach((r,i)=>{if(i<2)return;r.forEach((v,c)=>{const l=String(v??'').length;if(l<60)w[c]=Math.max(w[c]||8,Math.min(40,l+2))})});ws['!cols']=w.map(x=>({wch:x||10}));
+ return ws;
+}
+async function saveFile(name,blob){
+ try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:name,data:blob});toast('Saved '+name);return}}catch(e){if(e&&e.code&&/declin|cancel/i.test(e.code+e.message)){toast('Download cancelled');return}}
+ toast('Downloads are not available here');
+}
+async function saveBook(name,sheets){
+ const wb=XLSX.utils.book_new();for(const [n,ws] of sheets)XLSX.utils.book_append_sheet(wb,ws,n.slice(0,31).replace(/[\\\/?*\[\]:]/g,''));
+ const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+ await saveFile(name,new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){openDlg(`<h3>Copy this</h3><textarea style="min-height:300px">${esc(t)}</textarea><div class="row end"><button data-act="close">Close</button></div>`)}}
+
+/* ================= UI shell ================= */
+const TABS=[['today','Today'],['team','Team'],['camps','Campaigns'],['resp','Responses'],['agents','Agents'],['reports','Reports'],['visuals','Visuals'],['links','Links'],['settings','Settings']];
+let tab='today';try{tab=localStorage.getItem('td_tab')||'today'}catch(e){}
+if(TABS.some(t=>'#'+t[0]===location.hash))tab=location.hash.slice(1);
+const V={teamView:'agents',agView:'perf',leaveMonth:TODAY().slice(0,7),cuDay:TODAY(),pFrom:null,pTo:null,pMetric:'glance',rankBy:'reached',rep:'wed',repWeek:null,visCamp:null,visFrom:'',visTo:'',noteDay:TODAY(),tgtPeriod:'month'};
+function openDlg(h){$('#dlgIn').innerHTML=h;$('#dlg').classList.add('on')}
+function closeDlg(){$('#dlg').classList.remove('on');$('#dlgIn').innerHTML=''}
+function render(){
+ $('#today').textContent=fD(TODAY())+' '+new Date().getFullYear();
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
+ if(!ready){return}
+ const m=$('#main');const f={today:vToday,team:vTeam,camps:vCamps,resp:vResp,agents:vAgents,reports:vReports,visuals:vVisuals,links:vLinks,settings:vSettings}[tab];
+ m.innerHTML=(DB?'':'<div class="warn">Your account storage isn\'t connected in this view, so changes are kept only in this browser. Download a backup from Settings often.</div>')+f();
+ after[tab]&&after[tab]();
+}
+const after={};
+const agName=id=>(agentById(id)||{}).name||'?';
+const agOpts=(sel,blank)=>(blank?`<option value="">${blank}</option>`:'')+S.agents.filter(a=>!a.left).map(a=>`<option value="${esc(a.id)}" ${a.id===sel?'selected':''}>${esc(a.name)}</option>`).join('');
+const campDate=c=>(c.meta&&c.meta.first)||c.start||(c.added||'').slice(0,10)||'';
+const campEnd=c=>c.end||(c.ended?((c.meta&&c.meta.last)||c.ended):'');
+function campState(c){const t=TODAY();if(c.startAt&&new Date(c.startAt)>new Date())return 'scheduled';if(c.ended||(c.end&&c.end<t))return 'ended';if(c.paused&&!c.startAt)return 'paused';if(c.start&&c.start>t)return 'scheduled';return 'current'}
+const sortCamps=a=>[...a].sort((x,y)=>campDate(y).localeCompare(campDate(x)));
+
+/* ================= TODAY ================= */
+function nextDue(dow){let s=TODAY();while(pd(s).getDay()!==dow)s=addD(s,1);return s}
+function vToday(){
+ const t=TODAY(),ags=activeAgents(t),ym=t.slice(0,7);
+ const sts=ags.map(a=>status(a.id,t));const awayN=sts.filter(away).length;
+ const cur=S.camps.filter(c=>campState(c)==='current');
+ const plan=S.plan[t];
+ const md=pad(Math.min(28,+S.cfg.monthlyDay||24));let mdue=`${ym}-${md}`;if(mdue<t)mdue=ymd(new Date(pd(t).getFullYear(),pd(t).getMonth()+1,+md));
+ const dues=[['Wednesday report',nextDue(3),'wed'],['Friday activity report',nextDue(5),'fri'],['Monthly agent performance',mdue,'month']].sort((a,b)=>a[1].localeCompare(b[1]));
+ const nd=V.noteDay,onC=new Set();
+ const wdw=sortCamps(cur).map(c=>{const ids=(((plan&&plan.c)||{})[c.id]||c.agents||[]).filter(id=>agentById(id)&&!away(status(id,t)));ids.forEach(i=>onC.add(i));return [c,ids]});
+ const free=ags.filter(a=>!away(status(a.id,t))&&!onC.has(a.id)),off=ags.filter(a=>away(status(a.id,t)));
+ let past='';if(nd!==t){const it=activeAgents(nd).map(a=>{const s=status(a.id,nd);if(!s||s==='In')return '';const r=(S.att[nd]||{})[a.id],o=r&&typeof r==='object'?r:{};return `${esc(a.name)}: ${esc(s)}${o.time?' '+esc(o.time):''}${o.reason?' ('+esc(o.reason)+')':''}`}).filter(Boolean);past=`<p class="sm" style="margin:8px 0 0"><b>Roll call that day:</b> ${isWork(nd)?(it.length?it.join('; '):'everyone here'):'not a working day'}</p>`}
+ return `<div class="tgrid"><div class="card rcall"><div class="row"><h2 class="grow">Roll call</h2><span class="sm mut">${isHol(t)?'Public holiday: '+esc(isHol(t).name):isWork(t)?'Start '+S.cfg.start+' + '+S.cfg.grace+' min grace':'Weekend'}</span></div>
+  ${ags.length?ags.map(a=>rollRow(a,t,ym)).join(''):'<div class="empty">Add your agents in the Team tab.</div>'}</div>
+ <div><div class="card dn"><div class="row"><h3 class="grow" style="margin:0">Day notes</h3><div class="dnav"><button class="s" data-act="noteMove" data-n="-1" aria-label="Previous day">‹</button><button class="s" data-act="noteCal" aria-label="Pick a day">📅</button><input type="date" id="noteDay" class="hidepick" value="${nd}" tabindex="-1" aria-hidden="true"><button class="s" data-act="noteMove" data-n="1" aria-label="Next day">›</button></div></div>
+  <p class="sm" style="margin:6px 0"><b>${nd===t?'Today · ':''}${fD(nd)} ${nd.slice(0,4)}</b>${nd!==t?` · <a href="#" data-act="noteToday">back to today</a>`:''}</p>
+  <textarea id="noteTxt" placeholder="What happened: network problems, meetings, why a day was slow…">${esc(S.notes[nd]||'')}</textarea>${past}</div>
+ <div class="card"><h3>Who's doing what</h3>${wdw.length?`<table>${wdw.map(([c,ids])=>`<tr><td><b>${esc(c.name)}</b></td><td>${ids.length?ids.map(agName).map(esc).join(', '):'<span class="mut">No one assigned</span>'}</td></tr>`).join('')}</table>`:'<p class="mut">No campaigns running.</p>'}${free.length?`<p class="sm" style="margin:8px 0 0"><b>Not on a campaign:</b> ${free.map(a=>esc(a.name)).join(', ')}</p>`:''}${off.length?`<p class="sm mut" style="margin:4px 0 0">Away: ${off.map(a=>esc(a.name)).join(', ')}</p>`:''}</div>
+ <div class="card"><h3>Coming up</h3><table>${dues.map(([n,d,k])=>`<tr><td><b>${n}</b><div class="sm mut">${d===t?'Due today':fD(d)}</div></td><td class="n"><button class="s" data-act="goRep" data-k="${k}">Open</button></td></tr>`).join('')}</table></div></div></div>
+ <div class="kpis card">
+  <div class="kpi"><b>${ags.length-awayN}</b><span>agents in today of ${ags.length}</span></div>
+  <div class="kpi"><b>${awayN}</b><span>away (leave, sick, absent)</span></div>
+  <div class="kpi"><b>${cur.length}</b><span>campaigns running</span></div>
+  <div class="kpi"><b>${S.agents.filter(a=>!a.left&&latesInMonth(a.id,ym)>=10).length}</b><span>agents with 10+ lates this month</span></div></div>`;
+}
+function rollRow(a,t,ym){
+ const lv=leaveOn(a.id,t),r=(S.att[t]||{})[a.id],rec=typeof r==='string'?{st:r}:(r||{}),lt=latesInMonth(a.id,ym);
+ const hol=isHol(t),locked=!!(hol||(lv&&!lv.roll));
+ const st=hol?'Holiday':lv?(lv.kind==='Sick'?'Sick':'Leave'):(rec.st||'In');
+ const B=[['In','Here'],['Late','Late'],['Sick','Sick'],['Leave','Leave'],['Left early','Left early'],['Absent','Absent']];
+ let x='';
+ if(!locked&&(st==='Late'||st==='Left early'))x=`<div class="rcx"><span class="mut">${st==='Late'?'Came in at':'Left at'}</span><input type="time" data-rt="${esc(a.id)}" value="${esc(rec.time||'')}"><button class="s" data-act="rollNow" data-a="${esc(a.id)}">Now</button><input type="text" data-rr="${esc(a.id)}" value="${esc(rec.reason||'')}" placeholder="Reason"></div>`;
+ else if(!locked&&lv&&st==='Leave')x=`<div class="rcx"><span class="mut">Leave type</span><select data-rk="${esc(lv.id)}">${KINDS.filter(k=>k!=='Sick').map(k=>`<option ${k===lv.kind?'selected':''}>${k}</option>`).join('')}</select></div>`;
+ const right=locked?`<span class="pill a">${hol?'Public holiday':esc(lv.kind)}</span>${!hol&&lv.to>t?` <span class="sm mut">until ${fDs(lv.to)}</span>`:''}`:`<div class="seg">${B.map(([v,l])=>`<button class="${st===v?'on':''}" data-act="roll" data-a="${esc(a.id)}" data-v="${v}">${l}</button>`).join('')}</div>`;
+ return `<div class="rc"><div><b>${esc(a.name)}</b>${lt>=10?`<span class="bub" title="${lt} lates this month">${lt}</span>`:''}${lt&&lt<10?` <span class="sm mut">${lt} late this month</span>`:''}</div><div>${right}</div>${x}</div>`;
+}
+after.today=()=>{
+ const t=TODAY();
+ $('#noteDay').onchange=e=>{if(e.target.value){V.noteDay=e.target.value;render()}};
+ $('#noteTxt').oninput=e=>{const v=e.target.value;if(v)S.notes[V.noteDay]=v;else delete S.notes[V.noteDay];save('notes')};
+ const rec=a=>{S.att[t]||={};let r=S.att[t][a];if(!r||typeof r!=='object'){r={st:r||'Late'};S.att[t][a]=r}return r};
+ document.querySelectorAll('[data-rt]').forEach(i=>i.onchange=()=>{rec(i.dataset.rt).time=i.value;save('att')});
+ document.querySelectorAll('[data-rr]').forEach(i=>i.oninput=()=>{rec(i.dataset.rr).reason=i.value;save('att')});
+ document.querySelectorAll('[data-rk]').forEach(s=>s.onchange=()=>{const l=S.leave.find(x=>x.id===s.dataset.rk);if(l){l.kind=s.value;save('leave')}});
+};
+
+/* ================= TEAM ================= */
+function vTeam(){
+ return `<div class="row" style="margin-bottom:14px"><div class="seg"><button class="${V.teamView==='agents'?'on':''}" data-act="teamV" data-v="agents">Agents</button><button class="${V.teamView==='leave'?'on':''}" data-act="teamV" data-v="leave">Leave &amp; sick</button></div></div>`+(V.teamView==='agents'?vAgentsList():vLeave());
+}
+function vAgentsList(){
+ const ym=TODAY().slice(0,7),y=TODAY().slice(0,4);
+ return `<div class="card"><div class="row"><h2 class="grow">Agents (${S.agents.filter(a=>!a.left).length})</h2><button class="p" data-act="agEdit">+ Add agent</button></div>
+ <div class="scroll"><table><tr><th>Agent</th><th>Started</th><th class="n">Lates this month</th><th class="n">Leave left ${y}</th><th class="n">Sick days ${y}</th><th>Names in Forms</th><th></th></tr>
+ ${S.agents.map(a=>{const b=leaveBalance(a,y),lt=latesInMonth(a.id,ym);return `<tr style="${a.left?'opacity:.5':''}"><td><b>${esc(a.name)}</b>${a.left?' <span class="pill">Left</span>':''}</td><td>${a.start?fDy(a.start):''}</td><td class="n">${lt}${lt>=10?'<span class="bub">!</span>':''}</td><td class="n">${b.left} of ${b.ent}</td><td class="n">${b.sick}</td><td class="sm">${esc((a.aliases||[]).join(', '))}</td><td class="n"><button class="s" data-act="agEdit" data-a="${esc(a.id)}">Edit</button></td></tr>`}).join('')||'<tr><td colspan="7" class="mut">No agents yet.</td></tr>'}
+ </table></div><p class="sm mut">Leave is pro-rated for agents who joined during the year. Public holidays and weekends never count as leave days.</p></div>`;
+}
+function vLeave(){
+ const ym=V.leaveMonth,mf=ym+'-01',mt=ymd(new Date(pd(mf).getFullYear(),pd(mf).getMonth()+1,0));
+ const recs=S.leave.filter(l=>l.from<=mt&&l.to>=mf).sort((a,b)=>b.from.localeCompare(a.from));
+ const abs=[];for(const d in S.att)if(d>=mf&&d<=mt)for(const aid in S.att[d]){const r=S.att[d][aid];if((r==='Absent'||r.st==='Absent'))abs.push([d,aid])}
+ const y=ym.slice(0,4),t=TODAY();
+ const days=[];for(let d=mf;d<=mt;d=addD(d,1))days.push(d);
+ const ags=S.agents.filter(a=>!a.left||recs.some(l=>l.agent===a.id));
+ const cal=`<div class="scroll"><table class="lcal"><tr><th class="nm">Agent</th>${days.map(d=>`<th class="${isWork(d)?'':'we'} ${d===t?'td':''}" title="${esc(isHol(d)?isHol(d).name:fD(d))}">${+d.slice(8)}<br><small>${DN[pd(d).getDay()].slice(0,2)}</small></th>`).join('')}<th>Days</th></tr>
+ ${ags.map(a=>{let n=0;return `<tr><td class="nm"><b>${esc(a.name)}</b></td>${days.map(d=>{const l=isWork(d)&&S.leave.find(x=>x.agent===a.id&&x.from<=d&&x.to>=d);if(!l)return `<td class="${isWork(d)?'':'we'} ${d===t?'td':''}"></td>`;n++;const k=LK[l.kind]||'L';return `<td class="lv k-${k} ${d>t?'up':''} ${d===t?'td':''}" data-act="lvEdit" data-id="${esc(l.id)}" title="${esc(l.kind+(l.note?': '+l.note:''))}">${k}</td>`}).join('')}<td class="b">${n||''}</td></tr>`}).join('')||`<tr><td class="nm mut">No agents yet</td></tr>`}</table></div>`;
+ return `<div class="ltop"><div class="card"><div class="row"><h2 class="grow">Leave &amp; sick</h2><button class="s" data-act="lvMove" data-n="-1" aria-label="Previous month">‹</button><input type="month" id="lvMonth" value="${ym}"><button class="s" data-act="lvMove" data-n="1" aria-label="Next month">›</button></div>
+ <p class="sm mut">Every leave in ${MN[+ym.slice(5)-1]} ${y} for all agents, used and upcoming. Weekends and public holidays never count as leave days.</p>
+ <div class="row"><button class="s" data-act="lvXls">⬇ Leave &amp; absences (Excel)</button><button class="s" data-act="lvEdit">Add by date range…</button></div></div>
+ <div class="card mini"><h3>Add leave</h3><div class="fg" style="grid-template-columns:1fr 1fr"><label class="fl">Agent<select id="qlA">${agOpts()}</select></label><label class="fl">Type<select id="qlK">${KINDS.map(k=>`<option>${k}</option>`).join('')}</select></label><label class="fl">Days<input type="number" id="qlN" min="1" value="1"></label><label class="fl">Starting<input type="date" id="qlF" value="${t}"></label></div>
+ <label class="fl" style="margin-top:8px">Note (optional)<input id="qlT"></label><p class="sm mut" id="qlInfo" style="margin:8px 0"></p><div class="row end"><button class="p s" data-act="qlAdd">Add</button></div></div></div>
+ <div class="card">${cal}<p class="sm mut" style="margin-top:8px">${Object.entries(LK).map(([k,l])=>`<span class="pill k-${l}">${l}</span> ${k}`).join(' &nbsp; ')} &nbsp; <span class="pill k-L">L</span> Other · Faded = upcoming · Grey columns = weekends and public holidays · Click a letter to edit or delete it.</p></div>
+ <div class="card"><details><summary>All leave records this month (${recs.length})</summary>
+ <div class="scroll"><table><tr><th>Agent</th><th>Kind</th><th>From</th><th>To</th><th class="n">Working days</th><th>Note</th><th></th></tr>
+ ${recs.map(l=>`<tr><td><b>${esc(agName(l.agent))}</b></td><td><span class="pill ${l.kind==='Sick'?'r':'b'}">${esc(l.kind)}</span></td><td>${fD(l.from)}</td><td>${fD(l.to)}</td><td class="n">${leaveDays(l)}</td><td class="sm">${esc(l.note||'')}</td><td class="n"><button class="s" data-act="lvEdit" data-id="${esc(l.id)}">Edit</button></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No leave or sick days this month.</td></tr>'}
+ </table></div></details>
+ ${abs.length?`<h3 style="margin-top:14px">Absent (from roll call)</h3><p>${abs.sort().map(([d,a])=>`${esc(agName(a))} – ${fD(d)}`).join('; ')}</p>`:''}</div>
+ <div class="card"><h3>Balances ${y}</h3><div class="scroll"><table><tr><th>Agent</th>${['Annual','Compassionate','Educational','Sick','Maternity'].map(k=>`<th class="n">${k}</th>`).join('')}</tr>${S.agents.filter(a=>!a.left).map(a=>`<tr><td>${esc(a.name)}</td>${['Annual','Compassionate','Educational','Sick','Maternity'].map(k=>{const u=kindUsed(a.id,k==='Annual'?ANNUALISH:[k],y),e=entFor(a,k,y);return `<td class="n">${e==null?(u?u+' used':'<span class="mut">–</span>'):`<b>${e-u}</b> left <span class="sm mut">(${u} of ${e} used)</span>`}</td>`}).join('')}</tr>`).join('')}</table></div><p class="sm mut">Days a year: Annual ${entOf('Annual')}, Compassionate ${entOf('Compassionate')}, Educational ${entOf('Educational')} (change in Settings). Annual leave is pro-rated for agents who joined during the year.</p></div>`;
+}
+after.team=()=>{const m=$('#lvMonth');if(m)m.onchange=e=>{V.leaveMonth=e.target.value||TODAY().slice(0,7);render()};
+ const info=()=>{const i=$('#qlInfo');if(!i)return;const a=agentById($('#qlA').value),k=$('#qlK').value,n=Math.max(1,+$('#qlN').value||1);let f=$('#qlF').value;if(!f){i.textContent='';return}for(let j=0;j<30&&!isWork(f);j++)f=addD(f,1);const e=endAfter(f,n),yy=f.slice(0,4),en=a?entFor(a,k,yy):null,u=a?kindUsed(a.id,k==='Annual'?ANNUALISH:[k],yy):0;
+  i.innerHTML=`${fD(f)} to <b>${fD(e)}</b>, back ${fD(nextWork(e))}.`+(en!=null?` ${esc(a.name)} has ${en-u} ${esc(k.toLowerCase())} day${en-u===1?'':'s'} left this year${n>en-u?': <b>this is more than they have left</b>':''}.`:'')};
+ ['#qlA','#qlK','#qlN','#qlF'].forEach(s=>{const el=$(s);if(el)el.oninput=el.onchange=info});info();
+};
+
+/* ================= CAMPAIGNS ================= */
+function campCard(c){
+ const st=campState(c),aids=c.agents||[];
+ return `<div class="camp ${st==='scheduled'?'sch':st==='paused'?'pau':''}"><div class="row"><h3 class="grow" style="margin:0">${esc(c.name)}</h3><span class="pill ${c.type==='Sales'?'g':'b'}">${esc(c.type||'Service')}</span></div>
+ <div class="sm mut">${st==='scheduled'?'⏰ Starts '+(c.startAt?fD(c.startAt.slice(0,10))+' at '+c.startAt.slice(11,16):fD(c.start)):(st==='paused'?'Paused · started ':'Started ')+(campDate(c)?fD(campDate(c)):'?')}${c.end?' · ends '+fD(c.end):''}${c.meta&&c.meta.count?' · '+c.meta.count.toLocaleString()+' responses':''}</div>
+ <p class="sm" style="margin:6px 0">${aids.length?aids.map(agName).map(esc).join(', '):'<span class="mut">No agents assigned</span>'}</p>
+ <div class="row">${c.link&&/^https:\/\//.test(c.link)?`<a class="sm" href="${esc(c.link)}" target="_blank" rel="noopener">Open form ↗</a>`:''}<span class="grow"></span><button class="s" data-act="cEdit" data-id="${esc(c.id)}">Edit</button>${st==='current'?`<button class="s" data-act="cPause" data-id="${esc(c.id)}">Pause</button>`:''}${st==='paused'?`<button class="s" data-act="startAt" data-id="${esc(c.id)}">⏰ Start at…</button><button class="s" data-act="cResume" data-id="${esc(c.id)}">Resume now</button>`:''}${st==='scheduled'?`<button class="s" data-act="startAt" data-id="${esc(c.id)}">⏰ Change time</button><button class="s" data-act="cUnsched" data-id="${esc(c.id)}">Cancel</button>`:''}${st==='current'||st==='paused'?`<button class="s" data-act="cEnd" data-id="${esc(c.id)}">End</button>`:''}</div></div>`;
+}
+function vCamps(){
+ const pau=sortCamps(S.camps.filter(c=>campState(c)==='paused')),cur=sortCamps(S.camps.filter(c=>campState(c)==='current')),sch=S.camps.filter(c=>campState(c)==='scheduled').sort((a,b)=>(a.startAt||a.start||'').localeCompare(b.startAt||b.start||'')),end=S.camps.filter(c=>campState(c)==='ended');
+ const months={};for(const c of end){const k=(campDate(c)||'unknown').slice(0,7);(months[k]||=[]).push(c)}
+ return `<div class="ctop"><div class="card mini"><h3>New campaign</h3><label class="fl">Name<input id="ncN" placeholder="e.g. FWA high value customers"></label>
+ <div class="fg" style="grid-template-columns:1fr 1fr;margin-top:8px"><label class="fl">Type<select id="ncT"><option>Sales</option><option selected>Service</option><option>Survey</option></select></label><label class="fl">Form link<input id="ncL" placeholder="https://…"></label></div>
+ <p class="sm mut" style="margin:8px 0">Start date comes from the earliest response once you upload its responses. Until then it's the day you add it here. Set agents with Edit.</p><div class="row end"><button class="p s" data-act="ncAdd">Add campaign</button></div></div>
+ <div class="card"><div class="row"><h2 class="grow">Running now (${cur.length})</h2><button class="s" data-act="plan">Plan tomorrow</button></div>${cur.length?`<div class="grid">${cur.map(campCard).join('')}</div>`:'<div class="empty">No campaigns running.</div>'}</div></div>
+ ${pau.length?`<div class="card"><h2>Paused (${pau.length})</h2><p class="sm mut">Use ⏰ Start at… to schedule one to start again later.</p><div class="grid">${pau.map(campCard).join('')}</div></div>`:''}
+ ${sch.length?`<div class="card"><h2>Scheduled</h2><div class="grid">${sch.map(campCard).join('')}</div></div>`:''}
+ <div class="card"><h2>Ended</h2>${Object.keys(months).sort().reverse().map(k=>`<details><summary>${k==='unknown'?'No date':MN[+k.slice(5)-1]+' '+k.slice(0,4)} (${months[k].length})</summary><table>${sortCamps(months[k]).map(c=>`<tr><td><b>${esc(c.name)}</b></td><td class="sm mut">${campDate(c)?fD(campDate(c)):''} – ${campEnd(c)?fD(campEnd(c)):''}</td><td class="n sm">${c.meta&&c.meta.count?c.meta.count.toLocaleString()+' responses':''}</td><td class="n"><button class="s" data-act="cEdit" data-id="${esc(c.id)}">Edit</button></td></tr>`).join('')}</table></details>`).join('')||'<p class="mut">None yet.</p>'}
+ <p class="sm mut">Ended campaigns sit in the month they started, latest started first.</p></div>`;
+}
+
+/* ================= RESPONSES ================= */
+function vResp(){
+ const cs=sortCamps(S.camps.filter(c=>c.meta&&c.meta.count));
+ const un=new Set();for(const c of cs)for(const n of c.meta.agents||[])if(!agentOf(n))un.add(n);
+ return `<div class="card"><div class="row"><h2 class="grow">Forms responses</h2><label class="p" style="display:inline-flex"><button class="p" data-act="pickFiles">⬆ Add responses (Excel)</button></label><input type="file" id="fileIn" accept=".xlsx,.xls,.csv" multiple hidden></div>
+ <p class="sm mut">Download the responses from Microsoft Forms and drop them here (several at once is fine). Team Desk keeps every response, phone number and answer as its own records: each upload adds only the new responses, so you can load the same form again later without doubles.</p>
+ <div id="drop" class="empty">Drop Forms Excel files here</div></div>
+ ${un.size?`<div class="card"><h3>Names in the forms that don't match an agent</h3><p class="sm mut">Link each to an agent so their calls count. Team Desk remembers this.</p><table>${[...un].sort().map(n=>`<tr><td>${esc(n)}</td><td><select data-alias="${esc(n)}">${agOpts('','Choose agent…')}</select></td></tr>`).join('')}</table></div>`:''}
+ <div class="card"><h2>Loaded campaigns</h2><div class="scroll"><table><tr><th>Campaign</th><th class="n">Responses</th><th>Dates</th><th>Columns used</th><th></th></tr>
+ ${cs.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td class="n">${c.meta.count.toLocaleString()}</td><td class="sm">${c.meta.first?rangeLbl(c.meta.first,c.meta.last):''}</td><td class="sm mut">${esc([c.map&&c.map.reached!=null?'Reached: '+c.cols[c.map.reached]:'Reached: not set',c.map&&c.map.survey!=null?'Survey: '+c.cols[c.map.survey]:''].filter(Boolean).join(' · '))}</td><td class="n"><button class="s" data-act="remap" data-id="${esc(c.id)}">Columns</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Nothing loaded yet.</td></tr>'}
+ </table></div></div>
+ <div class="card"><div class="row"><h2 class="grow">Callbacks &amp; follow-ups (last 7 days)</h2><button data-act="cbXls">⬇ Callbacks (Excel)</button></div><div id="cbBox" class="mut">Working…</div>
+ <p class="sm mut">Taken from answers such as "call back", "needs time to decide" or "busy". Phone numbers appear only in the Excel file.</p></div>`;
+}
+const CB_RE=/call ?back|call me|time to (decide|think)|later|follow.?up|busy|not (now|available)|reschedul|think about/i;
+async function callbacks(){
+ const t0=pd(addD(TODAY(),-7)).getTime(),out={};
+ for(const c of S.camps.filter(c=>c.meta&&c.meta.count&&c.meta.last>=addD(TODAY(),-7))){
+  const rows=await loadResp(c.id);
+  for(const r of rows){if(r[4]<t0)continue;const ans=r[7]||[];for(let i=0;i<ans.length;i++){const v=String(ans[i]??'');if(v&&v.length<80&&CB_RE.test(v)){((out[c.id]||={})[v]||=[]).push({phone:r[2],agent:agName(agentOf(r[1]))||r[1],date:ymd(new Date(r[4])),col:c.cols[i]});break}}}
+ }
+ return out;
+}
+after.resp=async()=>{
+ const fi=$('#fileIn');fi.onchange=e=>{importFiles([...e.target.files]);fi.value=''};
+ const dz=$('#drop');dz.ondragover=e=>{e.preventDefault();dz.style.borderColor='var(--g)'};dz.ondragleave=()=>dz.style.borderColor='';dz.ondrop=e=>{e.preventDefault();importFiles([...e.dataTransfer.files])};
+ document.querySelectorAll('[data-alias]').forEach(s=>s.onchange=()=>{const a=agentById(s.value);if(!a)return;(a.aliases||=[]).push(s.dataset.alias);resetAg();save('main');render()});
+ const cb=await callbacks();const box=$('#cbBox');if(!box)return;
+ const k=Object.keys(cb);box.innerHTML=k.length?`<table>${k.map(cid=>`<tr><td><b>${esc(campById(cid).name)}</b></td><td>${Object.entries(cb[cid]).map(([a,l])=>`${esc(a)} <span class="pill a">${l.length}</span>`).join(' ')}</td></tr>`).join('')}</table>`:'No callbacks in the last 7 days.';
+};
+
+/* ---------- import ---------- */
+const guessCol=(cols,re,not)=>cols.findIndex(h=>re.test(h)&&!(not&&not.test(h)));
+function toMs(v){if(v==null||v==='')return null;if(v instanceof Date)return v.getTime();if(typeof v==='number')return Math.round((v-25569)*864e5+new Date((v-25569)*864e5).getTimezoneOffset()*60000);
+ const s=String(v).trim();let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+ if(m){let[,a,b,y,h,mi,se,ap]=m;y=+y<100?2000+ +y:+y;h=+h;if(ap){if(/pm/i.test(ap)&&h<12)h+=12;if(/am/i.test(ap)&&h===12)h=0}return new Date(y,+a-1,+b,h,+mi,+(se||0)).getTime()}
+ const d=new Date(s);return isNaN(d)?null:d.getTime()}
+let IMP=[];
+async function importFiles(files){
+ IMP=[];
+ for(const f of files){try{
+  const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];
+  const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});if(!aoa.length)continue;
+  const cols=aoa[0].map(String),rows=aoa.slice(1).filter(r=>r.some(v=>v!==''));
+  const base=f.name.replace(/\.(xlsx|xls|csv)$/i,'').replace(/\s*\d+\s*-\s*\d+\s*$/,'').replace(/\s+/g,' ').trim();
+  const ex=S.camps.find(c=>normName(c.name)===normName(base))||S.camps.find(c=>(c.files||[]).includes(normName(base)));
+  IMP.push({file:f.name,base,cols,rows,camp:ex?ex.id:'new'});
+ }catch(e){toast('Could not read '+f.name)}}
+ if(IMP.length)mapDlg(0);
+}
+function detect(cols,rows){
+ const lc=cols.map(c=>c.toLowerCase());
+ const id=guessCol(lc,/^id$/),st=guessCol(lc,/start time/),en=guessCol(lc,/completion time|end time/);
+ let ag=guessCol(lc,/^name$/);if(ag<0)ag=guessCol(lc,/agent/);if(ag<0)ag=guessCol(lc,/^email$/);
+ let ph=guessCol(lc,/phone|msisdn|mobile|number|contact/,/count|how many/);
+ const small=i=>new Set(rows.slice(0,800).map(r=>String(r[i]).trim()).filter(Boolean)).size<=12;
+ let re=-1;for(let i=0;i<lc.length;i++)if(i!==ph&&/reach|answer|pick|connect|call status|outcome|status/.test(lc[i])&&small(i)){re=i;break}
+ let sv=-1;for(let i=0;i<lc.length;i++)if(/complete|survey done|finished/.test(lc[i])&&!/time/.test(lc[i])&&small(i)){sv=i;break}
+ return {id,st,en,ag,ph,re,sv};
+}
+function posVals(rows,i){const vs=[...new Set(rows.map(r=>String(r[i]).trim()).filter(Boolean))];return vs.filter(v=>/^(yes|reach|answer|picked|connect|success|complete)/i.test(v)&&!/^(un|not|no\b)/i.test(v))}
+function mapDlg(k){
+ const im=IMP[k],ex=im.camp!=='new'?campById(im.camp):null;
+ const d=ex&&ex.cols&&ex.cols.join('|')===im.cols.join('|')&&ex.map?ex.map:null;const g=detect(im.cols,im.rows);
+ const m=d?{...g,ag:ex.map.ag,ph:ex.map.ph,re:ex.map.reached,sv:ex.map.survey}:g;
+ const sel=(id,v,blank)=>`<select id="${id}">${blank?`<option value="-1">${blank}</option>`:''}${im.cols.map((c,i)=>`<option value="${i}" ${i===v?'selected':''}>${esc(c.slice(0,70))}</option>`).join('')}</select>`;
+ const vals=m.re>=0?[...new Set(im.rows.map(r=>String(r[m.re]).trim()).filter(Boolean))]:[];const pos=d&&ex.map.pos?ex.map.pos:posVals(im.rows,m.re);
+ openDlg(`<h2>File ${k+1} of ${IMP.length}: ${esc(im.file)}</h2><p class="sm mut">${im.rows.length.toLocaleString()} responses. Check what Team Desk found, then Import.</p>
+ <div class="fg"><label class="fl">Campaign<select id="mCamp"><option value="new">New campaign: ${esc(im.base)}</option>${sortCamps(S.camps).map(c=>`<option value="${esc(c.id)}" ${c.id===im.camp?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+ <label class="fl">Agent name column${sel('mAg',m.ag)}</label><label class="fl">Customer phone column${sel('mPh',m.ph,'No phone column')}</label>
+ <label class="fl">"Was the customer reached?" column${sel('mRe',m.re,'Not in this form (every call counts as reached)')}</label>
+ <label class="fl">Survey completed column${sel('mSv',m.sv,'Not a survey')}</label></div>
+ <div id="mVals" style="margin-top:12px">${vals.length?`<p class="fl">Answers that mean the customer was reached:</p><div class="row">${vals.map(v=>`<label class="sm"><input type="checkbox" class="mPos" value="${esc(v)}" ${pos.includes(v)?'checked':''} style="min-height:auto"> ${esc(v)}</label>`).join('')}</div>`:''}</div>
+ <div class="row end" style="margin-top:16px"><button data-act="close">Cancel</button>${k<IMP.length-1?`<button data-act="mSkip" data-k="${k}">Skip file</button>`:''}<button class="p" data-act="mGo" data-k="${k}">Import</button></div>`);
+ $('#mRe').onchange=()=>{const i=+$('#mRe').value;const v=i>=0?[...new Set(im.rows.map(r=>String(r[i]).trim()).filter(Boolean))]:[];const p=posVals(im.rows,i);$('#mVals').innerHTML=v.length&&v.length<=20?`<p class="fl">Answers that mean the customer was reached:</p><div class="row">${v.map(x=>`<label class="sm"><input type="checkbox" class="mPos" value="${esc(x)}" ${p.includes(x)?'checked':''} style="min-height:auto"> ${esc(x)}</label>`).join('')}</div>`:(v.length?'<p class="sm mut">That column has too many different answers to use.</p>':'')};
+ IMP[k].det=g;
+}
+async function mapGo(k){
+ const im=IMP[k];const cv=$('#mCamp').value,ag=+$('#mAg').value,ph=+$('#mPh').value,re=+$('#mRe').value,sv=+$('#mSv').value;
+ const pos=[...document.querySelectorAll('.mPos:checked')].map(x=>x.value);
+ let c=cv==='new'?null:campById(cv);
+ if(!c){c={id:uid(),name:im.base,type:/survey/i.test(im.base)?'Survey':'Service',agents:[],added:new Date().toISOString(),meta:{count:0,chunks:0}};S.camps.push(c)}
+ c.meta||={count:0,chunks:0};(c.files||=[]);if(!c.files.includes(normName(im.base)))c.files.push(normName(im.base));
+ const g=im.det;c.cols=im.cols;c.map={ag,ph:ph>=0?ph:null,reached:re>=0?re:null,survey:sv>=0?sv:null,pos,id:g.id,st:g.st,en:g.en};
+ $('#dlgIn').innerHTML='<p>Importing…</p>';
+ const rows=await loadResp(c.id);const seen=new Set(rows.map(r=>String(r[0])));let add=0;
+ for(const r of im.rows){
+  const id=g.id>=0?String(r[g.id]):String(rows.length+add);const end=toMs(g.en>=0?r[g.en]:null);if(!end)continue;
+  const key=g.id>=0?id:end+'|'+r[ag];if(seen.has(key))continue;seen.add(key);
+  const rv=re>=0?(pos.includes(String(r[re]).trim())?1:0):1;const svv=sv>=0?(/^(yes|complete)/i.test(String(r[sv]).trim())?1:0):null;
+  rows.push([key,String(r[ag]||'').trim(),ph>=0?normPhone(r[ph]):'',toMs(g.st>=0?r[g.st]:null)||end,end,rv,svv,r.map(v=>v instanceof Date?v.toISOString():v)]);add++;
+ }
+ rows.sort((a,b)=>a[4]-b[4]);R[c.id]=rows;await saveResp(c.id);resetAg();
+ toast(`${c.name}: ${add.toLocaleString()} new responses added`);
+ if(k<IMP.length-1){IMP[k+1].camp=IMP[k+1].camp==='new'&&normName(IMP[k+1].base)===normName(im.base)?c.id:IMP[k+1].camp;mapDlg(k+1)}else{closeDlg();render()}
+}
+
+/* ================= AGENTS (performance) ================= */
+function presets(){const t=TODAY(),d=pd(t),ym=t.slice(0,7);
+ let lw=t;while(pd(lw).getDay()!==2||lw===t&&false)lw=addD(lw,-1);if(lw===t)lw=addD(lw,-7);
+ const mon=addD(t,-((d.getDay()+6)%7));const lm0=ymd(new Date(d.getFullYear(),d.getMonth()-1,1)),lm1=ymd(new Date(d.getFullYear(),d.getMonth(),0));
+ let lwd=addD(t,-1);while(!isWork(lwd))lwd=addD(lwd,-1);
+ return [['Last working day',lwd,lwd],['Last Wed–Tue',addD(lw,-6),lw],['This week',mon,t],['Last 7 days',addD(t,-6),t],['This month',ym+'-01',t],['Last month',lm0,lm1]]}
+function vAgents(){
+ const v=V.agView;
+ return `<div class="row" style="margin-bottom:14px"><div class="seg">${[['perf','Performance'],['targets','Targets'],['ot','Overtime'],['leads','Leads']].map(([k,l])=>`<button class="${v===k?'on':''}" data-act="agV" data-v="${k}">${l}</button>`).join('')}</div><span class="grow"></span><button data-act="otAdd">+ Saturday overtime</button><button data-act="leadAdd">+ Lead</button></div>`+
+ (v==='perf'?vPerf():v==='targets'?vTargets():v==='ot'?vOT():vLeads());
+}
+function vPerf(){
+ if(!V.pFrom){const p=presets()[4];V.pFrom=p[1];V.pTo=p[2]}
+ return `<div class="card"><div class="row"><h2 class="grow">Calls update</h2><input type="date" id="cuDay" value="${V.cuDay}"><button class="s" data-act="cuCopy">Copy</button></div><div id="cuBox" class="mut">Working…</div>
+ <p class="sm mut">Customers attempted counts each number once per agent, not every form.</p></div>
+ <div class="card"><div class="row"><h2 class="grow" id="pTitle">Custom period report</h2></div>
+ <div class="row" style="margin:8px 0"><label class="fl">From<input type="date" id="pFrom" value="${V.pFrom}"></label><label class="fl">To<input type="date" id="pTo" value="${V.pTo}"></label>
+ <div class="row">${presets().map((p,i)=>`<button class="s" data-act="pPre" data-i="${i}">${p[0]}</button>`).join('')}</div></div>
+ <div id="pCamps"></div>
+ <div class="row" style="margin:10px 0"><div class="seg" style="flex-wrap:wrap">${[['glance','At a glance'],['calls','Calls made'],['called','Customers called'],['reached','Customers reached'],['rate','Reach rate'],['aht','Call time'],['ton','Time on calls'],['cph','Calls per hour'],['brk','Breaks'],['surv','Surveys'],['leads','Leads'],['conv','Conversions'],['first','First form'],['last','Last form'],['att','Attendance']].map(([k,l])=>`<button class="${V.pMetric===k?'on':''}" data-act="pMet" data-v="${k}">${l}</button>`).join('')}</div></div>
+ <div id="pBox" class="mut">Working…</div>
+ <div class="row end" style="margin-top:10px"><button data-act="pCopy">Copy</button><button class="p" data-act="pXls">⬇ Excel report</button></div></div>`;
+}
+const MET={calls:['Calls made','Every form an agent submitted (one form = one call). A customer called twice counts twice.','sum'],called:['Customers called','Different customers called that day (a number called twice on the same campaign counts once).','sum'],reached:['Customers reached','Customers who answered.','sum'],rate:['Reach rate','Customers reached ÷ customers called.','rate'],aht:['Average call time','Time from opening the form to submitting it. Forms open over 30 minutes are left out.','avg'],ton:['Time on calls','First form to last form of the day, lunch left out.','sum'],cph:['Calls per hour','Calls made ÷ time on calls.','avg'],brk:['Breaks of 10+ min','Gaps of 10 minutes or more between one form and the next, lunch left out. Lower is better.','sum'],surv:['Surveys completed','Customers who completed the survey.','sum'],leads:['Leads logged','Leads recorded with + Lead.','sum'],conv:['Conversions','Conversions recorded in Targets.','sum'],first:['First form','When the first form of the day was submitted.','med'],last:['Last form','When the last form of the day was submitted.','med']};
+const fmtM=(k,v)=>v==null||v===''?'':k==='rate'?v+'%':k==='aht'?ms2(v):k==='ton'||k==='brk'?hm(v):k==='first'||k==='last'?clk(v):typeof v==='number'?Math.round(v*10)/10:v;
+let PR=null;
+async function periodData(a,b){
+ const {data,camps}=await metrics(a,b);const days=workDays(a,b);const ags=S.agents.filter(x=>(data[x.id])||(!x.left&&(!x.start||x.start<=b)));
+ const late=pd(TODAY()).getTime();const startM=T2m(S.cfg.start)+(+S.cfg.grace||0);
+ const per=ags.map(ag=>{const dd=data[ag.id]||{};const wd=Object.keys(dd).filter(d=>d>=a&&d<=b);const sts=days.map(d=>status(ag.id,d));
+  const tot=k=>wd.reduce((t,d)=>t+(dd[d][k]||0),0);const called=tot('called'),reached=tot('reached');
+  const ahts=wd.map(d=>dd[d].aht).filter(x=>x!=null);const n=wd.length||1;
+  return {ag,dd,n:wd.length,away:sts.filter(away).length,lates:sts.filter(s=>s==='Late').length,leave:sts.filter(s=>s==='Leave').length,sick:sts.filter(s=>s==='Sick').length,absent:sts.filter(s=>s==='Absent').length,
+   calls:tot('calls'),called,reached,rate:pct(reached,called),aht:ahts.length?ahts.reduce((t,x)=>t+x,0)/ahts.length:null,brkDay:tot('brk')/n,ton:tot('ton'),surv:tot('surv'),leads:tot('leads'),conv:tot('conv'),
+   calledDay:Math.round(called/n),reachedDay:Math.round(reached/n*10)/10,firstU:median(wd.map(d=>minOfDay(dd[d].first))),lastU:median(wd.map(d=>minOfDay(dd[d].last)))}});
+ const team={};for(const d of days){let o={ag:0,away:0,calls:0,called:0,reached:0,aht:[],brk:[],surv:0,ton:[]};for(const p of per){const x=p.dd[d];if(x){o.ag++;o.calls+=x.calls;o.called+=x.called;o.reached+=x.reached;if(x.aht!=null)o.aht.push(x.aht);o.brk.push(x.brk);o.surv+=x.surv;o.ton.push(x.ton)}if(away(status(p.ag.id,d)))o.away++}team[d]=o}
+ return {a,b,days,per,team,camps,startM};
+}
+const mm=m=>m==null?'':`${pad(Math.floor(m/60))}:${pad(Math.round(m%60)%60)}`;
+function keyPoints(P){
+ const cmp=P.per.filter(p=>p.n>=9),k=[];const wdC=P.days.filter(d=>P.team[d].calls>0);
+ const C=P.per.reduce((t,p)=>t+p.called,0),Rc=P.per.reduce((t,p)=>t+p.reached,0);
+ if(!C){return ['No calls are loaded for these dates yet. Add the Forms responses for the campaigns listed above.']}
+ k.push(`Over ${wdC.length} working days with calls (${rangeLbl(P.a,P.b)}), ${P.per.filter(p=>p.n).length} agents called ${C.toLocaleString()} customers and reached ${Rc.toLocaleString()} of them (${pct(Rc,C)}%). On an average working day the team called ${Math.round(C/wdC.length).toLocaleString()} customers and reached ${Math.round(Rc/wdC.length).toLocaleString()}.`);
+ k.push(`Reach rate is the share of customers called who answered. ${pct(Rc,C)}% means about ${Math.max(1,Math.round(pct(Rc,C)/10))} in 10 customers picked up.`);
+ if(cmp.length>=3){const s=[...cmp].sort((x,y)=>y.reachedDay-x.reachedDay);k.push(`Most customers reached per day worked: ${s.slice(0,3).map(p=>`${p.ag.name} (${Math.round(p.reachedDay)})`).join(', ')}. Fewest: ${s.slice(-2).map(p=>`${p.ag.name} (${Math.round(p.reachedDay)})`).join(' and ')}. Per day worked is fair to agents who were away some days.`);
+  const r=[...cmp].sort((x,y)=>y.rate-x.rate);k.push(`Best reach rate: ${r[0].ag.name} (${r[0].rate}%). Lowest: ${r[r.length-1].ag.name} (${r[r.length-1].rate}%).`);
+  const b=[...cmp].sort((x,y)=>y.brkDay-x.brkDay);k.push(`Breaks of 10+ minutes between calls (lunch not counted): a typical agent had ${hm(median(cmp.map(p=>p.brkDay)))} a day. Longest: ${b[0].ag.name} (${hm(b[0].brkDay)} a day). Shortest: ${b[b.length-1].ag.name} (${hm(b[b.length-1].brkDay)} a day).`);
+  const lt=cmp.filter(p=>p.firstU>P.startM).sort((x,y)=>y.firstU-x.firstU);k.push(`The team usually submitted its first form at ${mm(median(cmp.map(p=>p.firstU)))} (start ${S.cfg.start} plus ${S.cfg.grace} minutes' grace). ${lt.length?`${lt.length} of ${cmp.length} agents usually started after that; latest: ${lt.slice(0,2).map(p=>`${p.ag.name} (${mm(p.firstU)})`).join(' and ')}.`:'Everyone usually started on time.'}`);}
+ const L=P.per.reduce((t,p)=>t+p.leave,0),Sk=P.per.reduce((t,p)=>t+p.sick,0),Ab=P.per.reduce((t,p)=>t+p.absent,0),Lt=P.per.reduce((t,p)=>t+p.lates,0);
+ const ml=[...P.per].filter(p=>p.lates).sort((x,y)=>y.lates-x.lates).slice(0,3);
+ k.push(`Attendance: ${L} days leave, ${Sk} days sick and ${Ab} days absent; ${Lt} lates recorded.${ml.length?' Most lates: '+ml.map(p=>`${p.ag.name} (${p.lates})`).join(', ')+'.':''}`);
+ if(wdC.length>=4){const h=Math.floor(wdC.length/2),f=wdC.slice(0,h),s=wdC.slice(h);const av=a=>a.reduce((t,d)=>t+P.team[d].reached,0)/a.length;const x=av(f),y=av(s);k.push(`Trend: the team reached ${Math.round(x)} customers a day in the first half of the period and ${Math.round(y)} in the second half (${y>=x?'up':'down'} ${Math.abs(Math.round((y-x)/Math.max(1,x)*100))}%).`)}
+ const sv=P.per.reduce((t,p)=>t+p.surv,0);if(sv)k.push(`Surveys completed: ${sv.toLocaleString()} in total.`);
+ const miss=P.days.filter(d=>!P.team[d].calls&&P.team[d].away<P.per.length);if(miss.length)k.push(`No calls were recorded on ${miss.map(fD).join(', ')}. If the team worked, those days' responses weren't loaded, so the totals are lower than they should be.`);
+ return k;
+}
+function glanceRows(P){
+ const cmp=P.per.filter(p=>p.n>=9);const key=V.rankBy;
+ const s=[...P.per].sort((x,y)=>(y.n>=9)-(x.n>=9)||(key==='rate'?y.rate-x.rate:key==='brk'?x.brkDay-y.brkDay:key==='called'?y.calledDay-x.calledDay:y.reachedDay-x.reachedDay));
+ const best=cmp.length>=3?[...cmp].sort((x,y)=>y.reachedDay-x.reachedDay)[0]:null;
+ return s.map((p,i)=>{const notes=[];if(p.n<9&&p.n)notes.push(`Only ${p.n} days with calls, so not compared`);if(best===p)notes.push('Most customers reached per day');if(p.lates>=3)notes.push(p.lates+' lates');if(p.firstU>P.startM)notes.push('Usually starts after '+mm(P.startM));
+  if(!p.n)return ['',p.ag.name,0,p.away,'','','','','','','','','',p.lates||'','No calls loaded in these dates'];
+  return [p.n>=9?i+1:'',p.ag.name,p.n,p.away,p.calledDay,Math.round(p.reachedDay),p.rate+'%',ms2(p.aht),hm(p.brkDay),mm(p.firstU),mm(p.lastU),p.surv,p.leads,p.lates||'',notes.join('; ')]});
+}
+const GH=['#','Agent','Days with calls','Days away','Customers called a day','Customers reached a day','Reach rate','Average call time','Breaks a day','Usual first form','Usual last form','Surveys','Leads','Lates','Notes'];
+function cellVal(P,p,d,k){const st=status(p.ag.id,d);if(k==='att')return st||(p.dd[d]?((minOfDay(p.dd[d].first)>P.startM)?'Late?':'In'):'');if(away(st))return st;const x=p.dd[d];return x?x[k]:''}
+function metricTable(P,k){
+ const [name,expl,agg]=MET[k]||['Attendance','In, Late, Absent, Sick, Leave or Holiday, from roll call and leave records.',''];
+ const rows=P.per.map(p=>{const vals=P.days.map(d=>cellVal(P,p,d,k));const nums=vals.filter(v=>typeof v==='number');
+  const tot=agg==='sum'?nums.reduce((t,x)=>t+x,0):agg==='avg'?(nums.length?nums.reduce((t,x)=>t+x,0)/nums.length:''):agg==='med'?median(nums):agg==='rate'?pct(P.days.reduce((t,d)=>t+(p.dd[d]?p.dd[d].reached:0),0),P.days.reduce((t,d)=>t+(p.dd[d]?p.dd[d].called:0),0)):'';
+  return {name:p.ag.name,vals,tot}});
+ return {name,expl,rows,agg};
+}
+function renderPeriod(P){
+ const box=$('#pBox');if(!box)return;
+ $('#pTitle').textContent=(P.a.slice(8)==='01'&&addD(P.b,1).slice(8)==='01'?'Monthly':'Custom period')+' report · '+rangeLbl(P.a,P.b);
+ if(V.pMetric==='glance'){const kp=keyPoints(P);
+  box.innerHTML=`<h3>Key points</h3><ul>${kp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="row"><h3 class="grow">Each agent at a glance</h3><label class="sm">Rank by <select id="rankBy">${[['reached','Customers reached a day'],['called','Customers called a day'],['rate','Reach rate'],['brk','Shortest breaks']].map(([a,b])=>`<option value="${a}" ${V.rankBy===a?'selected':''}>${b}</option>`).join('')}</select></label></div>
+  <div class="scroll"><table><tr>${GH.map((h,i)=>`<th class="${i>1&&i<14?'n':''}">${h}</th>`).join('')}</tr>${glanceRows(P).map(r=>`<tr>${r.map((v,i)=>`<td class="${i>1&&i<14?'n':''} ${i===9&&v&&T2m(v)>P.startM?'late':''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>
+  <p class="sm mut">Averages are per day with calls, so agents who were away aren't punished. Agents with fewer than 9 days with calls are listed but not ranked.</p>`;
+  $('#rankBy').onchange=e=>{V.rankBy=e.target.value;renderPeriod(P)};return}
+ const t=metricTable(P,V.pMetric);
+ box.innerHTML=`<p class="sm mut">${esc(t.expl)}</p><div class="scroll"><table><tr><th>Agent</th>${P.days.map(d=>`<th class="n">${fDs(d)}</th>`).join('')}<th class="n">Period</th></tr>
+ ${t.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td>${r.vals.map(v=>`<td class="n ${['Leave','Sick','Absent','Holiday'].includes(v)?'away':''} ${v==='Late'||v==='Late?'?'late':''}">${esc(fmtM(V.pMetric,v))}</td>`).join('')}<td class="n b">${esc(fmtM(V.pMetric,t.tot))}</td></tr>`).join('')}</table></div>`;
+}
+async function refreshPeriod(){
+ const box=$('#pBox');if(!box)return;box.textContent='Working…';
+ const cs=campsIn(V.pFrom,V.pTo);
+ $('#pCamps').innerHTML=cs.length?`<details><summary>Campaigns that ran in these dates (${cs.length})</summary><div class="row" style="margin:6px 0">${cs.map(c=>`<span class="pill ${c.meta&&c.meta.count&&c.meta.last>=V.pFrom?'g':''}">${esc(c.name)}</span>`).join(' ')}</div><button class="s" data-act="openAll" data-a="${V.pFrom}" data-b="${V.pTo}">Open all forms for these campaigns</button> <span class="sm mut">Green = responses loaded, grey = none yet.</span></details>`:'<p class="sm mut">No campaigns found for these dates.</p>';
+ PR=await periodData(V.pFrom,V.pTo);renderPeriod(PR);
+}
+async function calls(day){const {data}=await metrics(day,day);return activeAgents(day).map(a=>({a,x:(data[a.id]||{})[day],st:status(a.id,day)}))}
+after.agents=async()=>{
+ if(V.agView!=='perf')return afterTargets();
+ $('#cuDay').onchange=e=>{V.cuDay=e.target.value;after.agents()};
+ $('#pFrom').onchange=e=>{V.pFrom=e.target.value;refreshPeriod()};$('#pTo').onchange=e=>{V.pTo=e.target.value;refreshPeriod()};
+ const L=await calls(V.cuDay);const cb=$('#cuBox');
+ if(cb)cb.innerHTML=`<div class="scroll"><table><tr><th>Agent</th><th class="n">Customers attempted</th><th class="n">Reached</th><th class="n">Reach rate</th><th class="n">Calls</th><th class="n">First form</th><th class="n">Last form</th></tr>${L.map(({a,x,st})=>`<tr><td><b>${esc(a.name)}</b></td>${x?`<td class="n">${x.called}</td><td class="n">${x.reached}</td><td class="n">${x.rate}%</td><td class="n">${x.calls}</td><td class="n ${minOfDay(x.first)>T2m(S.cfg.start)+(+S.cfg.grace)?'late':''}">${clk(x.first)}</td><td class="n">${clk(x.last)}</td>`:`<td colspan="6" class="mut">${st||'No calls loaded'}</td>`}</tr>`).join('')}</table></div>`;
+ refreshPeriod();
+};
+function periodText(P){
+ if(V.pMetric==='glance')return `${$('#pTitle').textContent}\n\nKey points\n${keyPoints(P).map(x=>'• '+x).join('\n')}\n\n${GH.join('\t')}\n${glanceRows(P).map(r=>r.join('\t')).join('\n')}`;
+ const t=metricTable(P,V.pMetric);return `${t.name} · ${rangeLbl(P.a,P.b)}\nAgent\t${P.days.map(fDs).join('\t')}\tPeriod\n${t.rows.map(r=>[r.name,...r.vals.map(v=>fmtM(V.pMetric,v)),fmtM(V.pMetric,t.tot)].join('\t')).join('\n')}`;
+}
+async function periodXls(P){
+ const dl=rangeLbl(P.a,P.b),C=P.per.reduce((t,p)=>t+p.called,0),Rc=P.per.reduce((t,p)=>t+p.reached,0),wd=P.days.filter(d=>P.team[d].calls).length||1;
+ const ov=sheet('Outbound team performance',dl,[{title:'Key points',rows:keyPoints(P).map(x=>['•  '+x])},{title:'The team in numbers',rows:[['Working days with calls',wd],['Agents with calls',P.per.filter(p=>p.n).length],['Customers called',C,`About ${Math.round(C/wd)} a working day`],['Customers reached',Rc,`About ${Math.round(Rc/wd)} a working day`],['Reach rate',pct(Rc,C)+'%','Share of customers called who answered'],['Surveys completed',P.per.reduce((t,p)=>t+p.surv,0)]]},{title:'Each agent at a glance',note:'Averages are per day with calls. Every heading is explained on the Explanations sheet.',head:GH,rows:glanceRows(P)}]);
+ const tb=sheet('The team, day by day',dl,[{head:['Day','Agents with calls','Agents away','Customers called','Customers reached','Reach rate','Average call time','Breaks per agent','Surveys','Note'],rows:P.days.map(d=>{const o=P.team[d];return [fD(d),o.ag||'',o.away||'',o.called||'',o.reached||'',o.called?pct(o.reached,o.called)+'%':'',o.aht.length?ms2(o.aht.reduce((t,x)=>t+x,0)/o.aht.length):'',o.brk.length?hm(o.brk.reduce((t,x)=>t+x,0)/o.brk.length):'',o.surv||'',!o.calls&&o.away<P.per.length?'No calls recorded: were this day\'s responses loaded?':'']}).concat([['Total','','',C,Rc,pct(Rc,C)+'%','','',P.per.reduce((t,p)=>t+p.surv,0),'']])}]);
+ const ab=sheet('Every agent, every day',dl,[{note:'One table per measure, agents down the side and days across. Leave, Sick, Absent, Holiday = away. Blank = no calls that day.'}].concat([...Object.keys(MET),'att'].map(k=>{const t=metricTable(P,k);return {title:t.name,note:t.expl,head:['Agent',...P.days.map(fDs),'Period'],rows:t.rows.map(r=>[r.name,...r.vals.map(v=>fmtM(k,v)),fmtM(k,t.tot)])}})));
+ const ex=sheet('What the numbers mean',dl,[{head:['Term','What it means'],rows:[['Where the numbers come from','The Microsoft Forms responses kept in Team Desk for the campaigns that ran in these dates. One form = one call. Attendance comes from roll call and leave records.'],['Day with calls','A working day on which the agent submitted at least one form.'],['Days away','Leave, sick, absent and public holiday days (lates are counted separately).'],...Object.values(MET).map(m=>[m[0],m[1]]),['Usual first / last form','The middle value over the period, so one odd day does not change it. Start time is '+S.cfg.start+' with '+S.cfg.grace+' minutes grace.'],['Ranking','Agents with fewer than 9 days with calls are listed but not ranked.']]}]);
+ await saveBook(`Outbound team performance ${P.a} to ${P.b}.xlsx`,[['Overview',ov],['Team by day',tb],['Agent by day',ab],['Explanations',ex]]);
+}
+
+/* ---------- targets / overtime / leads ---------- */
+function tgtRange(){const t=TODAY();if(V.tgtPeriod==='month')return [t.slice(0,7)+'-01',t];if(V.tgtPeriod==='custom')return [V.tgtFrom||t.slice(0,7)+'-01',V.tgtTo||t];return null}
+function vTargets(){
+ return `<div class="card"><div class="row"><h2 class="grow">Targets</h2><div class="seg">${[['camp','Campaign to date'],['month','This month'],['custom','Custom']].map(([k,l])=>`<button class="${V.tgtPeriod===k?'on':''}" data-act="tgtP" data-v="${k}">${l}</button>`).join('')}</div>${V.tgtPeriod==='custom'?`<input type="date" id="tgF" value="${V.tgtFrom||''}"><input type="date" id="tgT" value="${V.tgtTo||''}">`:''}<button class="p" data-act="tgtAdd">+ Target</button><button data-act="convAdd">+ Record conversions</button><button data-act="tgtXls">⬇ Excel</button></div>
+ <div id="tgBox" class="mut">Working…</div><p class="sm mut">Targets are per available agent per day, so leave, sick days and late joiners are pro-rated. Leads: ${S.cfg.leadsPerDay} per day per available agent (change in Settings).</p></div>
+ <div class="card"><h3>Recorded conversions</h3><div class="scroll"><table><tr><th>Date</th><th>Agent</th><th>Campaign</th><th class="n">Count</th><th class="n">Value (MWK)</th><th></th></tr>${[...S.conv].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60).map(x=>`<tr><td>${fD(x.date)}</td><td>${esc(agName(x.agent))}</td><td>${esc((campById(x.camp)||{}).name||'')}</td><td class="n">${x.count}</td><td class="n">${x.value?(+x.value).toLocaleString():''}</td><td class="n"><button class="s x" data-act="convDel" data-id="${esc(x.id)}">✕</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">None yet.</td></tr>'}</table></div></div>`;
+}
+async function targetRows(){
+ const out=[];const tl=[...S.targets,{id:'leads',metric:'leads',per:+S.cfg.leadsPerDay||3,name:'Leads (all campaigns)'}];
+ for(const t of tl){const c=t.camp?campById(t.camp):null;let rg=tgtRange();if(!rg){rg=[c?campDate(c)||TODAY():TODAY().slice(0,7)+'-01',c&&campEnd(c)&&campEnd(c)<TODAY()?campEnd(c):TODAY()]}
+  if(t.from&&t.from>rg[0])rg[0]=t.from;if(t.to&&t.to<rg[1])rg[1]=t.to;if(rg[0]>rg[1])continue;
+  const days=workDays(rg[0],rg[1]);let D={};if(t.metric==='reached'||t.metric==='called'||t.metric==='surv'){D=(await metrics(rg[0],rg[1],c?[c.id]:null)).data}
+  const ags=t.agents&&t.agents.length?t.agents.map(agentById).filter(Boolean):(c&&c.agents&&c.agents.length?c.agents.map(agentById).filter(Boolean):activeAgents(rg[1]));
+  for(const a of ags){const avail=days.filter(d=>!away(status(a.id,d))&&(!a.start||a.start<=d)).length;const tgt=Math.round(avail*(+t.per||0)*10)/10;
+   let got=0;if(t.metric==='leads')got=S.leads.filter(l=>l.agent===a.id&&l.date>=rg[0]&&l.date<=rg[1]&&(!c||l.camp===c.id)).length;
+   else if(t.metric==='conv'||t.metric==='revenue')got=S.conv.filter(x=>x.agent===a.id&&x.date>=rg[0]&&x.date<=rg[1]&&(!c||x.camp===c.id)).reduce((s,x)=>s+(t.metric==='revenue'?+x.value||0:+x.count||0),0);
+   else got=Object.entries(D[a.id]||{}).filter(([d])=>d>=rg[0]&&d<=rg[1]).reduce((s,[,x])=>s+(x[t.metric]||0),0);
+   out.push({t,name:t.name||(c?c.name:'')+' · '+TMET[t.metric],a,rg,avail,tgt,got,p:tgt?Math.round(got/tgt*100):0})}}
+ return out;
+}
+const TMET={conv:'Conversions',revenue:'Revenue (MWK)',reached:'Customers reached',called:'Customers called',surv:'Surveys completed',leads:'Leads'};
+async function afterTargets(){
+ const f=$('#tgF'),t=$('#tgT');if(f)f.onchange=e=>{V.tgtFrom=e.target.value;render()};if(t)t.onchange=e=>{V.tgtTo=e.target.value;render()};
+ const box=$('#tgBox');if(!box)return;const rows=await targetRows();V._tg=rows;const by={};for(const r of rows)(by[r.t.id]||=[]).push(r);
+ box.innerHTML=Object.values(by).map(l=>`<h3 style="margin-top:12px">${esc(l[0].name)} <span class="sm mut">${rangeLbl(l[0].rg[0],l[0].rg[1])} · ${l[0].t.per} per agent per day</span>${l[0].t.id!=='leads'?` <button class="s x" data-act="tgtDel" data-id="${esc(l[0].t.id)}">Remove</button>`:''}</h3>${l.map(r=>`<div class="hb"><span>${esc(r.a.name)} <span class="sm mut">${r.avail} days</span></span><div class="t"><div class="f" style="width:${Math.min(100,r.p)}%"></div></div><span class="sm"><b>${r.got.toLocaleString()}</b> / ${r.tgt.toLocaleString()} (${r.p}%)</span></div>`).join('')}`).join('')||'No targets yet.';
+}
+function vOT(){
+ const ms={};for(const o of S.ot)(ms[o.date.slice(0,7)]||=[]).push(o);
+ return `<div class="card"><div class="row"><h2 class="grow">Saturday overtime</h2><button class="p" data-act="otAdd">+ Saturday overtime</button></div>
+ ${Object.keys(ms).sort().reverse().map(m=>{const l=ms[m];const tot={};for(const o of l)tot[o.agent]=(tot[o.agent]||0)+(+o.mins||0);
+  return `<h3 style="margin-top:14px">${MN[+m.slice(5)-1]} ${m.slice(0,4)}</h3><div class="scroll"><table><tr><th>Agent</th><th class="n">Month total</th><th>Saturdays</th></tr>${Object.entries(tot).map(([a,t])=>`<tr><td><b>${esc(agName(a))}</b></td><td class="n b">${hm(t)}</td><td class="sm">${l.filter(o=>o.agent===a).map(o=>`${fD(o.date)} ${o.start}–${o.last} (${hm(o.mins)}) <button class="s x" data-act="otDel" data-id="${esc(o.id)}">✕</button>`).join('<br>')}</td></tr>`).join('')}</table></div>`}).join('')||'<div class="empty">No overtime logged yet.</div>'}
+ <p class="sm mut">Only Saturdays count as overtime (everyone leaves at ${S.cfg.endTime} on weekdays).</p></div>`;
+}
+function vLeads(){
+ const ym=TODAY().slice(0,7);const cnt={};for(const l of S.leads)if(l.date.startsWith(ym))cnt[l.agent]=(cnt[l.agent]||0)+1;
+ return `<div class="card"><div class="row"><h2 class="grow">Leads</h2><button class="p" data-act="leadAdd">+ Lead</button></div>
+ <p>This month: ${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([a,n])=>`${esc(agName(a))} <span class="pill g">${n}</span>`).join(' ')||'<span class="mut">none yet</span>'}</p>
+ <div class="scroll"><table><tr><th>Date</th><th>Agent</th><th>Campaign</th><th>Customer number</th><th>Note</th><th></th></tr>${[...S.leads].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,100).map(l=>`<tr><td>${fD(l.date)}</td><td>${esc(agName(l.agent))}</td><td>${esc((campById(l.camp)||{}).name||'')}</td><td>${esc(l.phone||'')}</td><td class="sm">${esc(l.note||'')}</td><td class="n"><button class="s x" data-act="leadDel" data-id="${esc(l.id)}">✕</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">No leads yet.</td></tr>'}</table></div></div>`;
+}
+
+/* ================= REPORTS ================= */
+function repRange(k,ref){const t=ref||TODAY();
+ if(k==='wed'){let e=t;while(pd(e).getDay()!==3)e=addD(e,-1);return [addD(e,-6),e]}
+ if(k==='fri'){let e=t;while(pd(e).getDay()!==5)e=addD(e,-1);return [addD(e,-4),e]}
+ const md=pad(Math.min(28,+S.cfg.monthlyDay||24));const y=pd(t);let s=t.slice(0,7)+'-01',e=t.slice(0,7)+'-'+md;if(t<e){s=ymd(new Date(y.getFullYear(),y.getMonth()-1,1));e=s.slice(0,7)+'-'+md}return [s,e]}
+const REPN={wed:['Wednesday report','Thursday to Wednesday, campaign by campaign'],fri:['Friday activity report','Monday to Friday activity'],month:['Monthly agent performance',`1st to the ${S.cfg.monthlyDay}th of the month`]};
+function vReports(){
+ const k=V.rep;const [a,b]=V.repWeek||repRange(k);
+ return `<div class="row" style="margin-bottom:14px"><div class="seg">${Object.entries(REPN).map(([x,[n]])=>`<button class="${k===x?'on':''}" data-act="repK" data-v="${x}">${n}</button>`).join('')}</div></div>
+ <div class="card"><div class="row"><h2 class="grow">${REPN[k][0]} · ${rangeLbl(a,b)}</h2><label class="fl">From<input type="date" id="rA" value="${a}"></label><label class="fl">To<input type="date" id="rB" value="${b}"></label></div>
+ <p class="sm mut">${REPN[k][1]}. Working days only.</p>
+ <div id="rCamps"></div>
+ ${k==='month'?`<p>The monthly report uses the agent performance report. <button class="p" data-act="goMonth" data-a="${a}" data-b="${b}">Open it for these dates</button></p>`:`<div id="rBox" class="mut">Working…</div>
+ <div class="row end" style="margin-top:10px"><button data-act="repJson">⬇ Export for Claude</button><button class="p" data-act="repXls">⬇ Excel</button></div>
+ <p class="sm mut">For the PowerPoint in your TNM template: download <b>Export for Claude</b> and upload it to a chat with Claude.</p>`}</div>`;
+}
+async function campStats(c,a,b){
+ const rows=(await loadResp(c.id)).filter(r=>{const d=ymd(new Date(r[4]));return d>=a&&d<=b&&isWork(d)});
+ const ag={},days=new Set();let reached=0,surv=0;const ph={};
+ for(const r of rows){const id=agentOf(r[1]);const n=id?agName(id):(r[1]||'Unknown');const d=ymd(new Date(r[4]));days.add(d);const k=n+'|'+d;(ph[k]||={a:new Set(),r:new Set(),n,first:r[4],last:r[4]});const o=ph[k];const p=r[2]||r[0];o.a.add(p);if(r[5]===1)o.r.add(p);if(r[4]<o.first)o.first=r[4];if(r[4]>o.last)o.last=r[4];if(r[6]===1)surv++}
+ for(const o of Object.values(ph)){const g=(ag[o.n]||={called:0,reached:0,mins:0,days:0});g.called+=o.a.size;g.reached+=o.r.size;g.days++;const f=minOfDay(o.first),l=minOfDay(o.last);g.mins+=Math.max(0,l-f-lunchOverlap(f,l))}
+ const called=Object.values(ag).reduce((t,g)=>t+g.called,0);reached=Object.values(ag).reduce((t,g)=>t+g.reached,0);
+ const conv=S.conv.filter(x=>x.camp===c.id&&x.date>=a&&x.date<=b).reduce((t,x)=>t+(+x.count||0),0),rev=S.conv.filter(x=>x.camp===c.id&&x.date>=a&&x.date<=b).reduce((t,x)=>t+(+x.value||0),0);
+ // answer breakdown for short-answer questions
+ const qs=[];const skip=new Set([c.map&&c.map.id,c.map&&c.map.st,c.map&&c.map.en,c.map&&c.map.ag,c.map&&c.map.ph].filter(x=>x!=null));
+ (c.cols||[]).forEach((q,i)=>{if(skip.has(i)||/^(email|name|last modified time)$/i.test(q))return;const cnt={};for(const r of rows){const v=String((r[7]||[])[i]??'').trim();if(v)cnt[v]=(cnt[v]||0)+1}const k=Object.keys(cnt);if(k.length&&k.length<=12)qs.push({q,cnt})});
+ return {c,rows:rows.length,called,reached,rate:pct(reached,called),surv,conv,rev,days:[...days].sort(),ag,qs};
+}
+let RS=null;
+async function refreshRep(){
+ const [a,b]=V.repWeek||repRange(V.rep);const cs=campsIn(a,b);
+ const rc=$('#rCamps');if(rc)rc.innerHTML=cs.length?`<p><b>Campaigns that ran:</b> ${cs.map(c=>`<span class="pill ${c.meta&&c.meta.count&&c.meta.last>=a?'g':''}">${esc(c.name)}</span>`).join(' ')}</p><button class="s" data-act="openAll" data-a="${a}" data-b="${b}">Add responses for these campaigns</button>`:'<p class="mut">No campaigns found in these dates.</p>';
+ const box=$('#rBox');if(!box)return;
+ RS=[];for(const c of cs)RS.push(await campStats(c,a,b));
+ box.innerHTML=RS.length?`<div class="scroll"><table><tr><th>Campaign</th><th>Days</th><th class="n">Customers called</th><th class="n">Reached</th><th class="n">Reach rate</th><th class="n">Surveys</th><th class="n">Conversions</th></tr>${RS.map(s=>`<tr><td><b>${esc(s.c.name)}</b></td><td class="sm">${s.days.length?s.days.length+' ('+fDs(s.days[0])+'–'+fDs(s.days[s.days.length-1])+')':'<span class="mut">no responses loaded</span>'}</td><td class="n">${s.called.toLocaleString()}</td><td class="n">${s.reached.toLocaleString()}</td><td class="n">${s.rate}%</td><td class="n">${s.surv||''}</td><td class="n">${s.c.type==='Sales'?s.conv:''}</td></tr>`).join('')}</table></div>`:'';
+}
+after.reports=()=>{const ra=$('#rA'),rb=$('#rB');ra.onchange=rb.onchange=()=>{V.repWeek=[ra.value,rb.value];render()};refreshRep()};
+async function repXls(){
+ const [a,b]=V.repWeek||repRange(V.rep);const dl=rangeLbl(a,b);
+ const sum=sheet(REPN[V.rep][0],dl,[{head:['Campaign','Days','Customers called','Customers reached','Reach rate','Surveys','Conversions'],rows:RS.map(s=>[s.c.name,s.days.length,s.called,s.reached,s.rate+'%',s.surv||'',s.c.type==='Sales'?s.conv:''])}]);
+ const sh=[['Summary',sum]];
+ for(const s of RS){const sales=s.c.type==='Sales';sh.push([s.c.name,sheet(s.c.name,dl,[{title:'By agent',head:['Agent','Days','Customers called','Customers reached','Reach rate','Time on campaign',...(sales?['Conversions']:[])],rows:Object.entries(s.ag).map(([n,g])=>[n,g.days,g.called,g.reached,pct(g.reached,g.called)+'%',hm(g.mins),...(sales?[S.conv.filter(x=>x.camp===s.c.id&&agName(x.agent)===n&&x.date>=a&&x.date<=b).reduce((t,x)=>t+(+x.count||0),0)]:[])])},...s.qs.map(q=>({title:q.q,head:['Answer','Responses','Share'],rows:Object.entries(q.cnt).sort((x,y)=>y[1]-x[1]).map(([v,n])=>[v,n,pct(n,s.rows)+'%'])}))])])}
+ await saveBook(`${REPN[V.rep][0]} ${a} to ${b}.xlsx`,sh);
+}
+async function repJson(){
+ const [a,b]=V.repWeek||repRange(V.rep);
+ const o={report:REPN[V.rep][0],dates:rangeLbl(a,b),note:'Exported from Team Desk. Ask Claude to build the PowerPoint in the TNM template from this.',campaigns:RS.map(s=>({name:s.c.name,type:s.c.type,days:s.days,responses:s.rows,customers_called:s.called,customers_reached:s.reached,reach_rate:s.rate,surveys:s.surv,conversions:s.conv,revenue_mwk:s.rev,agents:Object.entries(s.ag).map(([n,g])=>({agent:n,days:g.days,called:g.called,reached:g.reached,time_on_campaign:hm(g.mins)})),answers:s.qs.map(q=>({question:q.q,counts:q.cnt}))}))};
+ await saveFile(`Export for Claude ${V.rep} ${a} to ${b}.json`,new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+}
+function openAllDlg(a,b){
+ const cs=campsIn(a,b);
+ openDlg(`<h2>Forms for ${rangeLbl(a,b)}</h2><p class="sm mut">Open each form, download its responses (Excel), then drop all the files into Responses at once.</p>
+ <table>${cs.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td class="n">${c.link&&/^https:\/\//.test(c.link)?`<a href="${esc(c.link)}" target="_blank" rel="noopener">Open form ↗</a>`:'<span class="mut sm">No form link: add it in Campaigns</span>'}</td></tr>`).join('')}</table>
+ <div class="row end" style="margin-top:14px"><button data-act="openAllGo" data-a="${a}" data-b="${b}">Open all</button><button class="p" data-act="goResp">Go to Responses</button><button data-act="close">Close</button></div>`);
+}
+
+/* ================= VISUALS ================= */
+function vVisuals(){
+ const cs=sortCamps(S.camps.filter(c=>c.meta&&c.meta.count));
+ return `<div class="card"><div class="row"><h2 class="grow">Visuals</h2><select id="visC"><option value="">Choose a campaign…</option>${cs.map(c=>`<option value="${esc(c.id)}" ${V.visCamp===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><input type="date" id="visF" value="${V.visFrom}"><input type="date" id="visT" value="${V.visTo}"></div>
+ <p class="sm mut">Every question as a chart with its numbers. Questions with many different written answers show the most common ones.</p></div><div id="visBox"></div>`;
+}
+after.visuals=async()=>{
+ $('#visC').onchange=e=>{V.visCamp=e.target.value;render()};$('#visF').onchange=e=>{V.visFrom=e.target.value;render()};$('#visT').onchange=e=>{V.visTo=e.target.value;render()};
+ const c=campById(V.visCamp);const box=$('#visBox');if(!c){box.innerHTML='<div class="empty">Pick a campaign to see its charts.</div>';return}
+ box.innerHTML='<p class="mut">Working…</p>';
+ const rows=(await loadResp(c.id)).filter(r=>{const d=ymd(new Date(r[4]));return(!V.visFrom||d>=V.visFrom)&&(!V.visTo||d<=V.visTo)});
+ const skip=new Set([c.map.id,c.map.st,c.map.en,c.map.ph].filter(x=>x!=null));
+ const cards=(c.cols||[]).map((q,i)=>{if(skip.has(i)||/^(email|last modified time)$/i.test(q))return '';const cnt={};let n=0;for(const r of rows){const raw=String((r[7]||[])[i]??'').trim();if(!raw)continue;n++;const parts=raw.includes(';')&&raw.split(';').filter(Boolean).length>1?raw.split(';').filter(Boolean):[raw];for(const p of parts)cnt[p.trim()]=(cnt[p.trim()]||0)+1}
+  const e=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);if(!e.length)return '';const many=e.length>12,top=e.slice(0,many?10:12),max=top[0][1];
+  return `<div class="card"><h3>${esc(q)}</h3><p class="sm mut">${n.toLocaleString()} answered${many?` · ${e.length} different answers, top 10 shown`:''}</p>${top.map(([v,k])=>`<div class="hb"><span title="${esc(v)}">${esc(v.length>60?v.slice(0,58)+'…':v)}</span><div class="t"><div class="f" style="width:${k/max*100}%"></div></div><span class="sm"><b>${k.toLocaleString()}</b> (${pct(k,n)}%)</span></div>`).join('')}${many?`<details><summary>All ${e.length} answers</summary><div style="max-height:260px;overflow:auto"><table>${e.map(([v,k])=>`<tr><td>${esc(v)}</td><td class="n">${k}</td></tr>`).join('')}</table></div></details>`:''}</div>`}).join('');
+ box.innerHTML=`<div class="kpis card"><div class="kpi"><b>${rows.length.toLocaleString()}</b><span>responses</span></div><div class="kpi"><b>${pct(rows.filter(r=>r[5]===1).length,rows.length)}%</b><span>reached</span></div></div><div class="grid">${cards}</div>`;
+};
+
+/* ================= LINKS ================= */
+function vLinks(){
+ return `<div class="card"><div class="row"><h2 class="grow">Links</h2><button class="p" data-act="lnEdit">+ Add link</button></div><p class="sm mut">Your recurring forms and anything you open often. Copy a form, change the dates, done.</p>
+ <table>${S.links.map(l=>`<tr><td><b>${/^https:\/\//.test(l.url)?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`:esc(l.name)}</b><div class="sm mut">${esc(l.note||'')}</div></td><td class="n"><button class="s" data-act="lnEdit" data-id="${esc(l.id)}">Edit</button></td></tr>`).join('')||'<tr><td class="mut">No links yet.</td></tr>'}</table></div>`;
+}
+
+/* ================= SETTINGS ================= */
+function vSettings(){
+ const c=S.cfg;let bytes=0;try{bytes=JSON.stringify(S).length+S.camps.reduce((t,x)=>t+((x.meta&&x.meta.count)||0)*350,0)}catch(e){}
+ return `<div class="card"><h2>Work day</h2><div class="fg">
+ ${[['start','Start time','time'],['grace','Grace minutes','number'],['lunchFrom','Lunch from','time'],['lunchTo','Lunch to','time'],['endTime','Day ends','time'],['monthlyDay','Monthly report due (day of month)','number'],['leadsPerDay','Leads target per agent per day','number']].map(([k,l,t])=>`<label class="fl">${l}<input type="${t}" data-cfg="${k}" value="${esc(c[k])}"></label>`).join('')}</div></div>
+ <div class="card"><h2>Leave days a year</h2><div class="fg">${['Annual','Compassionate','Educational','Sick','Maternity'].map(k=>`<label class="fl">${k}<input type="number" min="0" data-ent="${k}" value="${entOf(k)??''}" placeholder="Not set"></label>`).join('')}</div><p class="sm mut">Annual leave is pro-rated for agents who join during the year. Leave Sick or Maternity blank for no set number.</p></div>
+ <div class="card"><div class="row"><h2 class="grow">Public holidays</h2><button class="s" data-act="holAdd">+ Add</button></div><p class="sm mut">These never count as leave days. Check the dates each year.</p>
+ <table>${[...c.holidays].sort((a,b)=>a.date.localeCompare(b.date)).map(h=>`<tr><td>${fDy(h.date)}</td><td>${esc(h.name)}</td><td class="n"><button class="s x" data-act="holDel" data-d="${esc(h.date)}">✕</button></td></tr>`).join('')}</table></div>
+ <div class="card"><h2>Backup</h2><p>Storage used: about <b>${(bytes/1048576).toFixed(1)} MB</b> (${S.camps.reduce((t,x)=>t+((x.meta&&x.meta.count)||0),0).toLocaleString()} responses kept).</p>
+ <div id="autoBk"></div><div class="row"><button class="p" data-act="backup">⬇ Download backup</button><button data-act="pickRestore">Restore from backup…</button><input type="file" id="restIn" accept=".json" hidden></div>
+ <p class="sm mut">The backup is one file, "Team Desk backup.json", with everything in it, responses included. Save it over the old one each time.</p></div>`;
+}
+after.settings=()=>{
+ document.querySelectorAll('[data-cfg]').forEach(i=>i.onchange=()=>{const k=i.dataset.cfg;S.cfg[k]=i.type==='number'?+i.value:i.value;save('main')});
+ document.querySelectorAll('[data-ent]').forEach(i=>i.onchange=()=>{(S.cfg.ent||={})[i.dataset.ent]=i.value===''?null:+i.value;save('main')});
+ renderAutoBk();
+ $('#restIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.teamdesk)throw 0;
+  openDlg(`<h3>Restore from ${esc(f.name)}?</h3><p>This replaces everything in Team Desk with the backup from ${esc(o.saved||'')}.</p><div class="row end"><button data-act="close">Cancel</button><button class="p" id="restGo">Restore</button></div>`);
+  $('#restGo').onclick=async()=>{$('#dlgIn').innerHTML='<p>Restoring…</p>';for(const k in DOCS)for(const fl of DOCS[k])if(o.data[fl]!==undefined)S[fl]=o.data[fl];S.cfg={...DEF_CFG,...S.cfg};save(...Object.keys(DOCS));for(const cid in (o.resp||{})){R[cid]=o.resp[cid];if(campById(cid))await saveResp(cid)}resetAg();closeDlg();toast('Restored');render()};
+ }catch(er){toast('That is not a Team Desk backup')}};
+};
+
+/* ================= dialogs ================= */
+function agDlg(id){const a=id?agentById(id):{};
+ openDlg(`<h2>${id?'Edit agent':'Add agent'}</h2><div class="fg"><label class="fl">Name<input id="fN" value="${esc(a.name||'')}"></label><label class="fl">Started on<input type="date" id="fS" value="${esc(a.start||'')}"></label><label class="fl">Other names in Forms (comma separated)<input id="fA" value="${esc((a.aliases||[]).join(', '))}"></label></div>
+ ${id?`<label class="sm" style="display:block;margin-top:10px"><input type="checkbox" id="fL" ${a.left?'checked':''} style="min-height:auto"> No longer on the team</label>`:''}
+ <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button><button class="p" id="fGo">Save</button></div>`);
+ $('#fGo').onclick=()=>{const n=$('#fN').value.trim();if(!n)return toast('Add a name');const o=id?a:{id:uid()};o.name=n;o.start=$('#fS').value;o.aliases=$('#fA').value.split(',').map(x=>x.trim()).filter(Boolean);if(id)o.left=$('#fL').checked;if(!id)S.agents.push(o);S.agents.sort((x,y)=>x.name.localeCompare(y.name));resetAg();save('main');closeDlg();render()};
+}
+function lvDlg(id){const l=id?S.leave.find(x=>x.id===id):{from:TODAY(),to:TODAY(),kind:'Annual'};
+ openDlg(`<h2>${id?'Edit':'Record'} leave or sick days</h2><div class="fg"><label class="fl">Agent<select id="lA">${agOpts(l.agent)}</select></label><label class="fl">Kind<select id="lK">${[...new Set([...KINDS,l.kind].filter(Boolean))].map(k=>`<option ${k===l.kind?'selected':''}>${k}</option>`).join('')}</select></label><label class="fl">From<input type="date" id="lF" value="${l.from}"></label><label class="fl">To<input type="date" id="lT" value="${l.to}"></label></div><label class="fl" style="margin-top:10px">Note<input id="lN" value="${esc(l.note||'')}"></label>
+ <p class="sm mut">If someone used two kinds of leave, record each kind separately.</p><div class="row end"><button data-act="close">Cancel</button>${id?'<button id="lDel">Delete</button>':''}<button class="p" id="lGo">Save</button></div>`);
+ $('#lGo').onclick=()=>{const f=$('#lF').value,t=$('#lT').value;if(!f||!t||t<f)return toast('Check the dates');const o=id?l:{id:uid()};Object.assign(o,{agent:$('#lA').value,kind:$('#lK').value,from:f,to:t,note:$('#lN').value});if(!id)S.leave.push(o);save('leave');closeDlg();render()};
+ if(id)$('#lDel').onclick=()=>{S.leave=S.leave.filter(x=>x.id!==id);save('leave');closeDlg();render()};
+}
+function cDlg(id){const c=id?campById(id):{type:'Service',agents:[],start:TODAY()};
+ openDlg(`<h2>${id?'Edit campaign':'New campaign'}</h2><div class="fg"><label class="fl">Name<input id="cN" value="${esc(c.name||'')}"></label><label class="fl">Type<select id="cT">${['Sales','Service','Survey'].map(x=>`<option ${x===c.type?'selected':''}>${x}</option>`).join('')}</select></label><label class="fl">Start (used until responses are uploaded)<input type="date" id="cS" value="${esc(c.start||'')}"></label><label class="fl">End (if known)<input type="date" id="cE" value="${esc(c.end||'')}"></label></div>
+ <label class="fl" style="margin-top:10px">Form link (https://…)<input id="cL" value="${esc(c.link||'')}"></label>
+ <p class="fl" style="margin-top:10px">Agents on this campaign</p><div class="row">${S.agents.filter(a=>!a.left).map(a=>`<label class="sm"><input type="checkbox" class="cAg" value="${esc(a.id)}" ${(c.agents||[]).includes(a.id)?'checked':''} style="min-height:auto"> ${esc(a.name)}</label>`).join('')}</div>
+ ${c.meta&&c.meta.first?`<p class="sm mut">Responses run ${rangeLbl(c.meta.first,c.meta.last)}; Team Desk sorts by these dates first.</p>`:''}
+ <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button>${id&&c.ended?'<button id="cRe">Re-open</button>':''}${id&&!(c.meta&&c.meta.count)?'<button id="cDel">Delete</button>':''}<button class="p" id="cGo">Save</button></div>`);
+ $('#cGo').onclick=()=>{const n=$('#cN').value.trim();if(!n)return toast('Add a name');const o=id?c:{id:uid(),added:new Date().toISOString(),meta:{count:0,chunks:0}};Object.assign(o,{name:n,type:$('#cT').value,start:$('#cS').value,end:$('#cE').value,link:$('#cL').value.trim(),agents:[...document.querySelectorAll('.cAg:checked')].map(x=>x.value)});if(!id)S.camps.push(o);save('main');closeDlg();render()};
+ if(id&&c.ended)$('#cRe').onclick=()=>{delete c.ended;if(c.end&&c.end<TODAY())c.end='';save('main');closeDlg();render()};
+ if(id&&!(c.meta&&c.meta.count))$('#cDel').onclick=()=>{S.camps=S.camps.filter(x=>x.id!==id);save('main');closeDlg();render()};
+}
+function planDlg(){let d=addD(TODAY(),1);while(!isWork(d))d=addD(d,1);const p=S.plan[d]||{c:{},t:{}};const cs=S.camps.filter(c=>campState(c)!=='ended'||(c.start&&c.start<=d&&(!c.end||c.end>=d)));
+ openDlg(`<h2>Plan ${fD(d)}</h2><p class="sm mut">Tick who works on which campaign. Agents on leave that day are marked.</p>
+ ${cs.map(c=>`<div class="card"><div class="row"><b class="grow">${esc(c.name)}</b><label class="sm">Start <input type="time" class="pT" data-c="${esc(c.id)}" value="${esc((p.t||{})[c.id]||'')}"></label></div><div class="row">${activeAgents(d).map(a=>{const st=status(a.id,d);return `<label class="sm"><input type="checkbox" class="pA" data-c="${esc(c.id)}" value="${esc(a.id)}" ${((p.c||{})[c.id]||[]).includes(a.id)?'checked':''} style="min-height:auto"> ${esc(a.name)}${away(st)?` <span class="pill a">${st}</span>`:''}</label>`}).join('')}</div></div>`).join('')||'<p class="mut">No campaigns to plan.</p>'}
+ <div class="row end"><button data-act="close">Cancel</button><button class="p" id="pGo">Save plan</button></div>`);
+ $('#pGo').onclick=()=>{const np={c:{},t:{}};document.querySelectorAll('.pA:checked').forEach(x=>(np.c[x.dataset.c]||=[]).push(x.value));document.querySelectorAll('.pT').forEach(x=>{if(x.value)np.t[x.dataset.c]=x.value});S.plan[d]=np;for(const k in S.plan)if(k<addD(TODAY(),-60))delete S.plan[k];save('main');closeDlg();toast('Plan saved for '+fD(d))};
+}
+function startAtDlg(id){const c=campById(id);if(!c)return;const cur=c.startAt||'';
+ openDlg(`<h2>⏰ Start ${esc(c.name)} at…</h2><div class="fg"><label class="fl">Date<input type="date" id="sD" value="${cur?cur.slice(0,10):addD(TODAY(),1)}"></label><label class="fl">Time<input type="time" id="sT" value="${cur?cur.slice(11,16):S.cfg.start}"></label></div><p class="sm mut">It stays paused until then, then shows as running.</p>
+ <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button><button class="p" id="sGo">Schedule</button></div>`);
+ $('#sGo').onclick=()=>{const d=$('#sD').value,tm=$('#sT').value||S.cfg.start;if(!d)return toast('Pick a date');if(new Date(d+'T'+tm)<=new Date())return toast('Pick a time in the future');c.startAt=d+'T'+tm;c.paused=true;delete c.ended;save('main');closeDlg();render();toast(c.name+' starts '+fD(d)+' at '+tm)};
+}
+function startAtDlgOld(){
+ openDlg(`<h2>⏰ Start a campaign at…</h2><div class="fg"><label class="fl">Campaign<select id="sC"><option value="">New campaign…</option>${sortCamps(S.camps.filter(c=>campState(c)!=='ended')).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label><label class="fl">New campaign name<input id="sN"></label><label class="fl">Date<input type="date" id="sD" value="${addD(TODAY(),1)}"></label><label class="fl">Time<input type="time" id="sT" value="${S.cfg.start}"></label></div>
+ <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button><button class="p" id="sGo">Schedule</button></div>`);
+ $('#sGo').onclick=()=>{let c=campById($('#sC').value);if(!c){const n=$('#sN').value.trim();if(!n)return toast('Pick or name a campaign');c={id:uid(),name:n,type:'Service',agents:[],added:new Date().toISOString(),meta:{count:0,chunks:0}};S.camps.push(c)}c.start=$('#sD').value;c.startAt=$('#sD').value+'T'+($('#sT').value||S.cfg.start);delete c.ended;save('main');closeDlg();render();toast(c.name+' starts '+fD(c.start))};
+}
+function otDlg(){let s=TODAY();while(pd(s).getDay()!==6)s=addD(s,-1);
+ openDlg(`<h2>Saturday overtime</h2><div class="fg"><label class="fl">Saturday<input type="date" id="oD" value="${s}"></label><label class="fl">Agent<select id="oA">${agOpts()}</select></label><label class="fl">Started<input type="time" id="oS" value="08:00"></label><label class="fl">Last form submitted<input type="time" id="oL"></label></div><p class="sm mut" id="oH"></p>
+ <div class="row end"><button data-act="close">Cancel</button><button class="p" id="oGo">Save</button></div>`);
+ const fill=async()=>{const d=$('#oD').value,a=$('#oA').value;if(!d)return;const {data}=await metrics(d,d);const x=(data[a]||{})[d];if(x&&!$('#oL').dataset.typed)$('#oL').value=clk(x.last);upd()};
+ const upd=()=>{const m=T2m($('#oL').value||'0')-T2m($('#oS').value||'0');$('#oH').textContent=m>0?'Hours: '+hm(m):'Pick the Saturday, agent and times. The last form fills in from responses when loaded.'};
+ $('#oD').onchange=$('#oA').onchange=fill;$('#oS').oninput=upd;$('#oL').oninput=()=>{$('#oL').dataset.typed=1;upd()};fill();
+ $('#oGo').onclick=()=>{const d=$('#oD').value;if(pd(d).getDay()!==6)return toast('Overtime is Saturdays only');const m=T2m($('#oL').value||'0')-T2m($('#oS').value||'0');if(m<=0)return toast('Check the times');S.ot.push({id:uid(),date:d,agent:$('#oA').value,start:$('#oS').value,last:$('#oL').value,mins:m});save('ot');closeDlg();render()};
+}
+function leadDlg(){const cs=sortCamps(S.camps.filter(c=>campState(c)==='current'));
+ openDlg(`<h2>+ Lead</h2><div class="fg"><label class="fl">Agent<select id="dA">${agOpts()}</select></label><label class="fl">Date<input type="date" id="dD" value="${TODAY()}"></label><label class="fl">Campaign<select id="dC"><option value="">—</option>${cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label><label class="fl">Customer number<input id="dP" inputmode="tel"></label></div><label class="fl" style="margin-top:10px">Note<input id="dN"></label>
+ <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button><button class="p" id="dGo">Save lead</button></div>`);
+ $('#dGo').onclick=()=>{S.leads.push({id:uid(),agent:$('#dA').value,date:$('#dD').value,camp:$('#dC').value,phone:$('#dP').value.trim(),note:$('#dN').value});save('results');closeDlg();render();toast('Lead saved')};
+}
+function convDlg(){const cs=sortCamps(S.camps.filter(c=>c.type==='Sales'||campState(c)==='current'));
+ openDlg(`<h2>Record conversions</h2><div class="fg"><label class="fl">Date<input type="date" id="vD" value="${TODAY()}"></label><label class="fl">Agent<select id="vA">${agOpts()}</select></label><label class="fl">Campaign<select id="vC">${cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label><label class="fl">How many<input type="number" id="vN" value="1" min="0"></label><label class="fl">Value in MWK (optional)<input type="number" id="vV" min="0"></label></div>
+ <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button><button class="p" id="vGo">Save</button></div>`);
+ $('#vGo').onclick=()=>{S.conv.push({id:uid(),date:$('#vD').value,agent:$('#vA').value,camp:$('#vC').value,count:+$('#vN').value||0,value:+$('#vV').value||0});save('results');closeDlg();render()};
+}
+function tgtDlg(){
+ openDlg(`<h2>+ Target</h2><div class="fg"><label class="fl">Campaign<select id="gC"><option value="">All campaigns</option>${sortCamps(S.camps.filter(c=>campState(c)!=='ended')).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label><label class="fl">What<select id="gM">${Object.entries(TMET).filter(([k])=>k!=='leads').map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><label class="fl">Per agent per day<input type="number" id="gP" value="5" min="0" step="0.5"></label><label class="fl">From (optional)<input type="date" id="gF"></label><label class="fl">To (optional)<input type="date" id="gT"></label></div>
+ <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button><button class="p" id="gGo">Save</button></div>`);
+ $('#gGo').onclick=()=>{S.targets.push({id:uid(),camp:$('#gC').value,metric:$('#gM').value,per:+$('#gP').value||0,from:$('#gF').value,to:$('#gT').value});save('main');closeDlg();render()};
+}
+function lnDlg(id){const l=id?S.links.find(x=>x.id===id):{};
+ openDlg(`<h2>${id?'Edit':'Add'} link</h2><div class="fg"><label class="fl">Name<input id="kN" value="${esc(l.name||'')}"></label><label class="fl">Link (https://…)<input id="kU" value="${esc(l.url||'')}"></label></div><label class="fl" style="margin-top:10px">Note<input id="kT" value="${esc(l.note||'')}"></label>
+ <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button>${id?'<button id="kDel">Delete</button>':''}<button class="p" id="kGo">Save</button></div>`);
+ $('#kGo').onclick=()=>{const o=id?l:{id:uid()};Object.assign(o,{name:$('#kN').value.trim()||'Link',url:$('#kU').value.trim(),note:$('#kT').value});if(!id)S.links.push(o);save('main');closeDlg();render()};
+ if(id)$('#kDel').onclick=()=>{S.links=S.links.filter(x=>x.id!==id);save('main');closeDlg();render()};
+}
+function remapDlg(id){const c=campById(id);if(!c||!c.cols)return;
+ loadResp(id).then(rows=>{const vals=i=>[...new Set(rows.slice(-3000).map(r=>String((r[7]||[])[i]??'').trim()).filter(Boolean))];
+  const sel=(sid,v,blank)=>`<select id="${sid}"><option value="-1">${blank}</option>${c.cols.map((q,i)=>`<option value="${i}" ${i===v?'selected':''}>${esc(q.slice(0,70))}</option>`).join('')}</select>`;
+  const posBox=i=>{const v=i>=0?vals(i):[];return v.length&&v.length<=20?`<div class="row">${v.map(x=>`<label class="sm"><input type="checkbox" class="rPos" value="${esc(x)}" ${(c.map.pos||[]).includes(x)?'checked':''} style="min-height:auto"> ${esc(x)}</label>`).join('')}</div>`:''};
+  openDlg(`<h2>Columns for ${esc(c.name)}</h2><div class="fg"><label class="fl">"Was the customer reached?"${sel('rRe',c.map.reached??-1,'Not in this form')}</label><label class="fl">Survey completed${sel('rSv',c.map.survey??-1,'Not a survey')}</label></div><p class="fl" style="margin-top:10px">Answers that mean reached:</p><div id="rPosB">${posBox(c.map.reached??-1)}</div>
+  <div class="row end" style="margin-top:14px"><button data-act="close">Cancel</button><button class="p" id="rGo">Save and recount</button></div>`);
+  $('#rRe').onchange=()=>{$('#rPosB').innerHTML=posBox(+$('#rRe').value)};
+  $('#rGo').onclick=async()=>{const re=+$('#rRe').value,sv=+$('#rSv').value,pos=[...document.querySelectorAll('.rPos:checked')].map(x=>x.value);c.map.reached=re>=0?re:null;c.map.survey=sv>=0?sv:null;c.map.pos=pos;
+   for(const r of rows){const a=r[7]||[];r[5]=re>=0?(pos.includes(String(a[re]??'').trim())?1:0):1;r[6]=sv>=0?(/^(yes|complete)/i.test(String(a[sv]??'').trim())?1:0):null}
+   $('#dlgIn').innerHTML='<p>Saving…</p>';await saveResp(id);closeDlg();render()};
+ });
+}
+async function leaveXls(){
+ const y=V.leaveMonth.slice(0,4),a=`${y}-01-01`,b=`${y}-12-31`;
+ const rows=S.leave.filter(l=>l.to>=a&&l.from<=b).sort((x,z)=>x.from.localeCompare(z.from)).map(l=>[agName(l.agent),l.kind,fDy(l.from),fDy(l.to),leaveDays(l),l.note||'']);
+ for(const d in S.att)if(d>=a&&d<=b)for(const aid in S.att[d]){const r=S.att[d][aid];if(r==='Absent'||r.st==='Absent')rows.push([agName(aid),'Absent',fDy(d),fDy(d),1,'From roll call'])}
+ rows.sort((x,z)=>x[0].localeCompare(z[0])||pd0(x[2])-pd0(z[2]));
+ const bal=S.agents.filter(x=>!x.left).map(x=>{const v=leaveBalance(x,y);return [x.name,v.ent,v.used,v.left,v.sick]});
+ const ws=sheet('Leave and absences',rangeLbl(a,TODAY()<b?TODAY():b),[{head:['Agent','Kind','From','To','Working days','Note'],rows},{title:'Balances',head:['Agent','Annual leave entitled','Used','Left','Sick days'],rows:bal},{title:'How to read this',rows:[['Working days count Monday to Friday only. Weekends and public holidays are never counted.'],['A record that used two kinds of leave shows each kind on its own line.'],['Absent days come from the daily roll call. Lates are not leave and are not in this sheet.'],['Annual leave is pro-rated for agents who joined during the year. Sick and unpaid days do not reduce annual leave.']]}]);
+ await saveBook(`Leave and absences ${y}.xlsx`,[['Leave and absences',ws]]);
+}
+const pd0=s=>new Date(s).getTime()||0;
+async function cbXls(){
+ const cb=await callbacks();const sh=[];
+ for(const cid in cb){const c=campById(cid);sh.push([c.name,sheet(c.name+' – callbacks',rangeLbl(addD(TODAY(),-7),TODAY()),Object.entries(cb[cid]).map(([ans,l])=>({title:ans+' ('+l.length+')',head:['Date','Customer number','Agent'],rows:l.map(x=>[fD(x.date),x.phone,x.agent])})))])}
+ if(!sh.length)return toast('No callbacks in the last 7 days');await saveBook(`Callbacks ${TODAY()}.xlsx`,sh);
+}
+async function backupText(){const resp={};for(const c of S.camps)if(c.meta&&c.meta.count)resp[c.id]=await loadResp(c.id);const data={};for(const k in DOCS)for(const f of DOCS[k])data[f]=S[f];return JSON.stringify({teamdesk:1,saved:new Date().toLocaleString(),data,resp})}
+async function backup(){toast('Preparing backup…');await saveFile('Team Desk backup.json',new Blob([await backupText()],{type:'application/json'}))}
+
+/* ================= Desktop app + automatic backups ================= */
+let DESK=null;const BK_DEF='~/Documents/team desk/backup';
+function bkPath(){let d=String(S.cfg.bkDir||BK_DEF).trim()||BK_DEF;while(/[\\/]$/.test(d))d=d.slice(0,-1);return d+'/Team Desk backup.json'}
+const fullSt=async()=>DESK&&DESK.permissions?await DESK.permissions.state('full-access').catch(()=>'unavailable'):'unavailable';
+function deskIcon(){return new Promise(res=>{const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='256' height='256'><rect width='64' height='64' rx='16' fill='#eeeafd'/><g fill='none' stroke='#6d5ce8' stroke-width='4.5' stroke-linecap='round'><circle cx='26' cy='24' r='8'/><path d='M12 48c1-8 7-12 14-12s13 4 14 12'/><path d='M38 17a8 8 0 0 1 0 15'/><path d='M44 37c4 2 7 6 8 11'/></g></svg>`;const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(img,0,0,256,256);res(c.toDataURL('image/png'))}catch(e){res(null)}};img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+async function deskInit(){
+ try{DESK=await claude.use('desktop')}catch(e){DESK=null}
+ if(DESK&&DESK.app&&DESK.app.dock){const ic=await deskIcon();if(ic)DESK.app.dock.setIcon(ic).catch(()=>{})}
+ if(IS_APP){const ab=$('#askBtn');if(ab)ab.style.display='none'}
+ await deskBar();if(DESK&&DESK.fs){autoBackup();setInterval(()=>autoBackup(),30*60000);if(!IS_APP){syncDesktop();setInterval(()=>syncDesktop(),3*60000)}}
+}
+async function deskBar(){const el=$('#deskBtn');if(!el)return;el.innerHTML='';
+ if(DESK&&DESK.fs){const st=await fullSt();if(st==='prompt')el.innerHTML='<button class="s" data-act="bkOn">Turn on backups</button>';return}
+ const s=DESK&&DESK.install?await DESK.install.state().catch(()=>'unavailable'):'unavailable';
+ if(s==='available')el.innerHTML='<button class="s" data-act="deskInstall">⬇ Install as app</button>';else if(s==='installed'&&DESK.install.open)el.innerHTML='<button class="s" data-act="deskOpen">Open app</button>';
+}
+async function autoBackup(force){
+ if(!DESK||!DESK.fs)return;if(!ready){setTimeout(()=>autoBackup(force),3000);return}
+ if(await fullSt()!=='granted')return;
+ if(!force&&S.cfg.lastBk&&ymd(new Date(S.cfg.lastBk))===TODAY())return;
+ try{const p=bkPath(),dir=p.slice(0,p.lastIndexOf('/'));await DESK.fs.mkdir(dir,{recursive:true});const txt=await backupText();await DESK.fs.writeFile(p+'.tmp',txt,'utf8');await DESK.fs.rename(p+'.tmp',p);S.cfg.lastBk=Date.now();save('main');if(force)toast('Backed up to '+p);if(tab==='settings')renderAutoBk()}
+ catch(e){toast('Automatic backup failed: '+(e.message||e))}
+}
+async function renderAutoBk(){const el=$('#autoBk');if(!el)return;
+ if(!DESK||!DESK.fs){const s=DESK&&DESK.install?await DESK.install.state().catch(()=>'unavailable'):'unavailable';el.innerHTML=`<div class="warn">Automatic daily backups run in the Team Desk desktop app. ${s==='available'?'<button class="s" data-act="deskInstall">⬇ Install as app</button>':s==='installed'?'<button class="s" data-act="deskOpen">Open the app</button>':'Open Team Desk in the Claude desktop app on your PC and choose Install as app.'}</div>`;return}
+ const st=await fullSt();
+ el.innerHTML=`<p><b>Automatic backup:</b> ${st==='granted'?`on, once a day, saved over <code>${esc(bkPath())}</code>. Last backup: ${S.cfg.lastBk?esc(new Date(S.cfg.lastBk).toLocaleString()):'not yet'}.${IS_APP?` Desktop app version ${esc(window.TD_APP.version||'')}.`:` Last matched with the desktop app: ${lastSync()?esc(new Date(lastSync()).toLocaleString()):'not yet'} (every few minutes while this is open).`}`:st==='denied'?'off, because saving files on this PC was not allowed.':'off. Team Desk needs your permission to save files on this PC (it asks again after each update).'}</p>
+ <div class="row" style="margin-bottom:12px;align-items:flex-end"><label class="fl grow">Backup folder<input id="bkDir" value="${esc(S.cfg.bkDir||BK_DEF)}"></label>${st==='granted'?(IS_APP?'':'<button class="s" data-act="syncNow">Match with desktop app</button>')+'<button class="s" data-act="bkNow">Back up now</button><button class="s" data-act="bkShow">Show folder</button>':st==='denied'?'<button class="s" data-act="deskPerms">Permissions…</button>':'<button class="p s" data-act="bkOn">Turn on automatic backups</button>'}</div>`;
+ $('#bkDir').onchange=e=>{S.cfg.bkDir=e.target.value.trim()||BK_DEF;save('main');renderAutoBk()};
+}
+
+/* ================= Matching with the desktop app =================
+   Runs only in the Claude version, installed with file access. The desktop
+   app keeps its records in ~/Documents/team desk/data; this merges them with
+   the records in the Claude account, newest change winning per record. */
+const LDIR='~/Documents/team desk/data';
+const lfile=p=>LDIR+'/'+p.replace(/\//g,'__')+'.json';
+async function lread(p){try{return JSON.parse(await DESK.fs.readFile(lfile(p),'utf8'))}catch(e){return null}}
+async function lwrite(p,o){const f=lfile(p);await DESK.fs.writeFile(f+'.tmp',JSON.stringify(o),'utf8');await DESK.fs.rename(f+'.tmp',f)}
+let syncing=false;
+const lastSync=()=>{try{return +localStorage.getItem('td_lastSync')||0}catch(e){return 0}};
+async function syncDesktop(manual){
+ if(IS_APP||!DB||!DESK||!DESK.fs||syncing||!ready)return;
+ if(await fullSt()!=='granted'){if(manual)toast('Turn on file access first (Turn on backups)');return}
+ syncing=true;if(manual)toast('Matching with the desktop app…');
+ try{
+  await DESK.fs.mkdir(LDIR,{recursive:true});
+  await flushNow();
+  for(const c of S.camps)if(c.meta&&c.meta.count)await loadResp(c.id);
+  const L={};for(const k in DOCS){const d=(await lread('td/'+k))||{};for(const f of DOCS[k])L[f]=d[f]}
+  const lst=((await lread('td/stamps'))||{}).st||{};
+  const before=JSON.stringify(allItems(S));
+  const A=allItems(S),B=allItems(L),M={},MS={};
+  for(const k of new Set([...Object.keys(A),...Object.keys(B),...Object.keys(ST),...Object.keys(lst)])){
+   const ta=ST[k]||0,tb=lst[k]||0,useB=Math.abs(tb)>Math.abs(ta),t=useB?tb:ta;
+   if(t)MS[k]=t;if(t<0)continue;
+   let v=useB?B[k]:A[k];if(v===undefined)v=useB?A[k]:B[k];
+   if(v!==undefined)(M[k.split('|')[0]]||={})[k]=JSON.parse(v);
+  }
+  for(const k in DOCS)for(const f of DOCS[k])S[f]=fromItems(f,M[f]||{});
+  S.cfg={...DEF_CFG,...S.cfg};S.agents.sort((x,y)=>String(x.name).localeCompare(String(y.name)));ST=MS;
+  // responses: keep every response from both sides
+  for(const c of S.camps){
+   const lc=(L.camps||[]).find(x=>x.id===c.id);let lrows=[];
+   if(lc&&lc.meta&&lc.meta.chunks)for(let i=0;i<lc.meta.chunks;i++){const d=await lread(`resp/${c.id}_${i}`);if(d&&d.rows)lrows=lrows.concat(JSON.parse(d.rows))}
+   const rrows=R[c.id]||[];if(!rrows.length&&!lrows.length)continue;
+   const m=new Map();for(const r of rrows)m.set(String(r[0]),r);for(const r of lrows)if(!m.has(String(r[0])))m.set(String(r[0]),r);
+   const rows=[...m.values()].sort((a,b)=>a[4]-b[4]);R[c.id]=rows;c.meta||={count:0,chunks:0};
+   if(rows.length!==rrows.length)await saveResp(c.id);else{c.meta.chunks=Math.ceil(rows.length/CHUNK);metaFrom(c,rows)}
+   if(rows.length!==lrows.length)for(let i=0;i<c.meta.chunks;i++)await lwrite(`resp/${c.id}_${i}`,{rows:JSON.stringify(rows.slice(i*CHUNK,(i+1)*CHUNK))});
+  }
+  LAST=allItems(S);
+  for(const k in DOCS)dirty[k]=1;await flushNow();await DB.doc('td/stamps').set({st:ST});
+  for(const k in DOCS){const o={};for(const f of DOCS[k])o[f]=S[f];await lwrite('td/'+k,o)}
+  await lwrite('td/stamps',{st:ST});
+  try{localStorage.setItem('td_lastSync',Date.now())}catch(e){}
+  resetAg();
+  const changed=JSON.stringify(allItems(S))!==before;const ae=document.activeElement;
+  if(changed&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render();else if(tab==='settings')renderAutoBk();
+  if(manual)toast(changed?'Matched: records from the desktop app added':'Matched: both already the same');
+ }catch(e){if(manual)toast('Matching failed: '+(e.message||e))}
+ syncing=false;
+}
+
+/* ================= Ask Claude ================= */
+let CHAT=[];
+function askDlg(){
+ openDlg(`<div class="row"><h2 class="grow">✦ Ask Claude</h2><button class="s" data-act="close">Close</button></div><p class="sm mut">Ask about your team, attendance, campaigns, responses or past day notes. For example: "Who was late most this month?" or "Draft slide notes for this week's campaigns."</p>
+ <div class="chat" id="chat">${CHAT.map(m=>`<div class="msg ${m.role==='user'?'u':'c'}">${esc(m.content)}</div>`).join('')}</div>
+ <div class="row"><input id="askIn" class="grow" placeholder="Ask anything about your team…"><button class="p" id="askGo">Ask</button></div>`);
+ const go=()=>sendAsk();$('#askGo').onclick=go;$('#askIn').onkeydown=e=>{if(e.key==='Enter')go()};$('#askIn').focus();
+}
+const TOOLS=[
+ {name:'team',description:'List agents with start date, lates this month and leave balance',execute:()=>S.agents.filter(a=>!a.left).map(a=>({name:a.name,start:a.start,lates_this_month:latesInMonth(a.id,TODAY().slice(0,7)),leave:leaveBalance(a,TODAY().slice(0,4))}))},
+ {name:'attendance',description:'Attendance status per agent per working day between two dates (YYYY-MM-DD)',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}},required:['from','to']},execute:({from,to})=>{const o={};for(const d of workDays(from,to).slice(0,62)){o[d]={};for(const a of S.agents){const s=status(a.id,d);if(s&&s!=='In')o[d][a.name]=s}}return o}},
+ {name:'leave_records',description:'Leave and sick records overlapping two dates',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}},required:['from','to']},execute:({from,to})=>S.leave.filter(l=>l.to>=from&&l.from<=to).map(l=>({agent:agName(l.agent),kind:l.kind,from:l.from,to:l.to,days:leaveDays(l),note:l.note}))},
+ {name:'campaigns',description:'All campaigns with type, dates, state, agents and response counts',execute:()=>S.camps.map(c=>({name:c.name,type:c.type,state:campState(c),start:campDate(c),end:campEnd(c),agents:(c.agents||[]).map(agName),responses:(c.meta&&c.meta.count)||0}))},
+ {name:'performance',description:'Per agent totals (customers called, reached, reach rate, call time, breaks, surveys, leads, lates) for a date range',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}},required:['from','to']},execute:async({from,to})=>{const P=await periodData(from,to);return {key_points:keyPoints(P),agents:P.per.map(p=>({agent:p.ag.name,days_with_calls:p.n,days_away:p.away,called:p.called,reached:p.reached,reach_rate:p.rate,avg_call_time:ms2(p.aht),breaks_a_day:hm(p.brkDay),surveys:p.surv,leads:p.leads,conversions:p.conv,lates:p.lates,usual_first_form:mm(p.firstU)}))}}},
+ {name:'campaign_report',description:'Campaign-by-campaign stats and answer counts for a date range',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}},required:['from','to']},execute:async({from,to})=>{const o=[];for(const c of campsIn(from,to)){const s=await campStats(c,from,to);o.push({name:c.name,type:c.type,days:s.days.length,called:s.called,reached:s.reached,reach_rate:s.rate,surveys:s.surv,conversions:s.conv,answers:s.qs.slice(0,8).map(q=>({q:q.q,counts:q.cnt}))})}return o}},
+ {name:'day_notes',description:'The supervisor\'s day notes between two dates',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}},required:['from','to']},execute:({from,to})=>Object.fromEntries(Object.entries(S.notes).filter(([d])=>d>=from&&d<=to))},
+ {name:'overtime_and_leads',description:'Saturday overtime and leads logged in a month (YYYY-MM)',inputSchema:{type:'object',properties:{month:{type:'string'}},required:['month']},execute:({month})=>({overtime:S.ot.filter(o=>o.date.startsWith(month)).map(o=>({agent:agName(o.agent),date:o.date,hours:hm(o.mins)})),leads:S.leads.filter(l=>l.date.startsWith(month)).map(l=>({agent:agName(l.agent),date:l.date,campaign:(campById(l.camp)||{}).name}))})}
+];
+async function sendAsk(){
+ const q=$('#askIn').value.trim();if(!q)return;$('#askIn').value='';CHAT.push({role:'user',content:q});
+ const ch=$('#chat');ch.insertAdjacentHTML('beforeend',`<div class="msg u">${esc(q)}</div><div class="msg c" id="live">Thinking…</div>`);ch.scrollTop=ch.scrollHeight;
+ let sample=null;try{sample=await claude.use('sample')}catch(e){}
+ if(!sample){$('#live').textContent='Claude isn\'t available in this view.';$('#live').removeAttribute('id');return}
+ const sys=`You are the assistant inside Team Desk, the app Edward (outbound call centre supervisor at TNM, Malawi) uses to run his team of agents. Today is ${TODAY()} (${fD(TODAY())}). Working hours ${S.cfg.start}-${S.cfg.endTime}, lunch ${S.cfg.lunchFrom}-${S.cfg.lunchTo}. Use the tools to look up data; never invent numbers. Answer briefly in plain English. Show durations like 7h30m.`;
+ const msgs=CHAT.slice(-10).map((m,i,a)=>i===a.length-1?{role:'user',content:sys+'\n\nQuestion: '+m.content}:m);
+ try{const r=await sample(msgs,{tools:TOOLS,cache:false,onText:({text})=>{const l=$('#live');if(l)l.textContent=text}});
+  CHAT.push({role:'assistant',content:r.text});const l=$('#live');if(l){l.textContent=r.text;l.removeAttribute('id')}}
+ catch(e){const l=$('#live');if(l){l.textContent=e.code==='not_granted'?'Claude was not allowed to run here.':e.code==='rate_limited'?'Too many questions at once. Try again in a minute.':'Something went wrong: '+(e.message||e.code);l.removeAttribute('id')}CHAT.pop()}
+}
+
+/* ================= Help ================= */
+function helpDlg(){
+ openDlg(`<div class="row"><h2 class="grow">How to use Team Desk</h2><button class="s" data-act="close">Close</button></div><p class="sm mut">Last updated 11 Dec 2026 (rebuilt after the old Team Desk was deleted).</p><div class="help">
+ <h3>Every morning</h3><ol><li><b>Today</b> → Roll call: everyone starts as <b>Here</b>. Click Late, Sick, Leave, Left early or Absent to change it. Late and Left early ask for a time (type it or click <b>Now</b>) and a reason. Sick and Leave add a one-day record to Leave &amp; sick (pick the leave type under the name). Leave booked ahead in Team shows by itself. A red bubble appears on an agent with 10 or more lates in a month.</li><li>Check <b>Coming up</b> for the Wednesday, Friday and monthly reports.</li><li>Write anything unusual in <b>Day notes</b> (top right). Use ‹ and › or the 📅 calendar to look at other days: you see that day's notes and who was late or away.</li><li><b>Who's doing what</b> shows which agents are on each running campaign today (from Plan tomorrow, or the agents set on the campaign), plus who isn't on one.</li></ol>
+ <h3>Team</h3><p><b>Agents</b>: add agents with their start date (leave is pro-rated for late joiners). "Other names in Forms" links how a name appears in Microsoft Forms to the agent. <b>Leave &amp; sick</b>: the month calendar shows every agent's leave, used and upcoming, as a letter (A annual, S sick, C compassionate, E educational, M maternity); click a letter to edit it. Add leave in the small card at the top right: agent, type, number of days and start date. Team Desk works out the end date, skipping weekends and public holidays. Balances are at the bottom (Annual 20, Compassionate 5, Educational 10 days a year; change in Settings). Two kinds of leave = two records. <b>⬇ Leave &amp; absences</b> gives one Excel sheet with explanations; lates are not in it.</p>
+ <h3>Campaigns</h3><p><b>New campaign</b> (small card, top left): name, type and form link. Its start date is the earliest response once you upload responses, otherwise the day you added it. <b>Edit</b> a campaign to set its agents. <b>Pause</b> a running campaign; a paused campaign has <b>⏰ Start at…</b> to schedule it for a later date and time, or <b>Resume now</b>. <b>Plan tomorrow</b> sets who works on what (shows on Today under Who's doing what). Ended campaigns go into month folders, latest started first.</p>
+ <h3>Responses</h3><p>Download responses from Forms (Excel) and drop them in, several at once. Check the columns (agent, phone, "reached" and which answers mean reached), then Import. Only new responses are added, every answer and phone number is kept, and you can load the same form again later. Link any names that don't match an agent. <b>Callbacks</b> lists "call back", "needs time to decide" and similar answers from the last 7 days; phone numbers only in the Excel file.</p>
+ <h3>Agents</h3><p><b>Calls update</b>: customers attempted (each number once per agent), reached, first and last form for any day, with Copy. <b>Custom period report</b>: pick dates or a quick button. It lists the campaigns that ran (Open all forms), key points in plain sentences, each agent at a glance, and one table per measure by day. <b>⬇ Excel report</b> has Overview, Team by day, Agent by day and Explanations. <b>Targets</b>: per agent per day, pro-rated for days away; leads target ${S.cfg.leadsPerDay} a day. <b>+ Record conversions</b> by hand. <b>+ Saturday overtime</b> logs start and last form for month totals. <b>+ Lead</b> records who brought each lead.</p>
+ <h3>Reports</h3><p><b>Wednesday report</b> (Thu–Wed) and <b>Friday activity report</b> (Mon–Fri): campaigns that ran, Add responses for those campaigns, summary, Excel, and <b>Export for Claude</b> to upload to a chat for the PowerPoint in your TNM template. <b>Monthly agent performance</b> opens the period report for the 1st to the ${S.cfg.monthlyDay}th.</p>
+ <h3>Visuals</h3><p>Pick a campaign (and dates) to see every question as a chart with numbers. Written answers show the top 10 and the full list.</p>
+ <h3>Links</h3><p>Keep your recurring forms here.</p>
+ <h3>Desktop app (works offline)</h3><p>The Team Desk desktop app for Windows keeps all your records on your PC (Documents \\ team desk \\ data), so it works with or without internet. It updates itself from GitHub when it's online and a new version is out; restart it to use the update. In the desktop app, Ask Claude is not available.</p>
+ <p><b>Keeping both matched:</b> install this Claude version as an app too (<b>\u2b07 Install as app</b> at the top, in the Claude desktop app) and turn on file access with <b>Turn on backups</b>. While it is open with internet, it matches records with the desktop app every few minutes, record by record: the newest change to each record wins, and every Forms response from both is kept. Use <b>Match with desktop app</b> in Settings to do it straight away. If you only use the desktop app, open this version now and then (for example each morning) so both stay the same.</p>
+ <h3>Automatic backups</h3><p>Both versions save one backup file a day, "Team Desk backup.json", over the old one in Documents \\ team desk \\ backup (change the folder in Settings). In this Claude version, click <b>Turn on backups</b> the first time and again after each update.</p><h3>Settings and backup</h3><p>Work hours, grace minutes, leave days, monthly report day, public holidays. <b>⬇ Download backup</b> saves one file, "Team Desk backup.json", with everything including responses: save it over the old one. <b>Restore</b> loads it back.</p>
+ <h3>✦ Ask Claude</h3><p>Ask questions about any day or period, including past day notes, or ask it to draft slide notes.</p></div>`);
+}
+
+/* ================= actions ================= */
+const ACT={
+ close:closeDlg,
+ roll:e=>{const t=TODAY(),a=e.dataset.a,v=e.dataset.v;S.att[t]||={};const old=S.leave.find(l=>l.roll&&l.agent===a&&l.from===t&&l.to===t);if(old)S.leave=S.leave.filter(x=>x!==old);
+  if(v==='Sick'||v==='Leave'){delete S.att[t][a];S.leave.push({id:uid(),agent:a,kind:v==='Sick'?'Sick':(old&&old.kind!=='Sick'?old.kind:'Annual'),from:t,to:t,roll:true,note:'From roll call'})}
+  else if(v==='In')delete S.att[t][a];
+  else{const p=S.att[t][a];S.att[t][a]=p&&typeof p==='object'&&p.st===v?p:{st:v}}
+  save('att','leave');render()},
+ rollNow:e=>{const t=TODAY(),a=e.dataset.a;S.att[t]||={};let r=S.att[t][a];if(!r||typeof r!=='object')r=S.att[t][a]={st:r||'Late'};const d=new Date();r.time=pad(d.getHours())+':'+pad(d.getMinutes());save('att');render()},
+ noteMove:e=>{V.noteDay=addD(V.noteDay,+e.dataset.n);render()},noteToday:()=>{V.noteDay=TODAY();render()},
+ noteCal:()=>{const i=$('#noteDay');try{i.showPicker()}catch(x){i.focus();i.click()}},
+ lvMove:e=>{const[yy,mo]=V.leaveMonth.split('-').map(Number);V.leaveMonth=ymd(new Date(yy,mo-1+(+e.dataset.n),1)).slice(0,7);render()},
+ qlAdd:()=>{const a=$('#qlA').value,k=$('#qlK').value,n=Math.max(1,+$('#qlN').value||1);let s=$('#qlF').value;if(!a||!s)return toast('Choose the agent and start date');for(let i=0;i<30&&!isWork(s);i++)s=addD(s,1);const e=endAfter(s,n);if(S.leave.some(l=>l.agent===a&&l.from<=e&&l.to>=s))return toast(agName(a)+' already has leave in those dates');S.leave.push({id:uid(),agent:a,kind:k,from:s,to:e,note:$('#qlT').value.trim()});save('leave');toast(`${agName(a)}: ${n} day${n>1?'s':''} ${k.toLowerCase()} added`);render()},
+ ncAdd:()=>{const n=$('#ncN').value.trim();if(!n)return toast('Add a name');S.camps.push({id:uid(),name:n,type:$('#ncT').value,link:$('#ncL').value.trim(),agents:[],start:TODAY(),added:new Date().toISOString(),meta:{count:0,chunks:0}});save('main');render();toast(n+' added')},
+ cPause:e=>{const c=campById(e.dataset.id);c.paused=true;delete c.startAt;save('main');render()},
+ cResume:e=>{const c=campById(e.dataset.id);delete c.paused;delete c.startAt;save('main');render()},
+ cUnsched:e=>{const c=campById(e.dataset.id);delete c.startAt;c.paused=true;save('main');render()},
+ goRep:e=>{V.rep=e.dataset.k;V.repWeek=null;tab='reports';render()},
+ teamV:e=>{V.teamView=e.dataset.v;render()},agEdit:e=>agDlg(e.dataset.a),lvEdit:e=>lvDlg(e.dataset.id),lvXls:leaveXls,
+ cEdit:e=>cDlg(e.dataset.id),cEnd:e=>{const c=campById(e.dataset.id);c.ended=TODAY();if(!c.end||c.end>TODAY())c.end=TODAY();save('main');render()},plan:planDlg,startAt:e=>startAtDlg(e.dataset.id),
+ deskInstall:()=>{if(!DESK||!DESK.install)return;DESK.install.request().then(r=>{if(r==='installed')toast('Installing Team Desk as an app…');deskBar()}).catch(x=>toast(x.message))},
+ deskOpen:()=>{if(DESK&&DESK.install&&DESK.install.open)DESK.install.open().catch(x=>toast(x.message))},
+ bkOn:()=>{if(!DESK||!DESK.permissions)return;DESK.permissions.request(['full-access']).then(async r=>{if(r['full-access']==='granted'){await autoBackup(true);syncDesktop(true)}else toast('Saving files on this PC was not allowed');deskBar();renderAutoBk()}).catch(x=>toast(x.message))},
+ bkNow:()=>autoBackup(true),syncNow:()=>syncDesktop(true),bkShow:()=>{DESK.shell.showItemInFolder(bkPath()).catch(()=>DESK.shell.openPath(bkPath().slice(0,bkPath().lastIndexOf('/'))).catch(x=>toast(x.message)))},
+ deskPerms:()=>{DESK.permissions.manage().then(()=>{deskBar();renderAutoBk()}).catch(x=>toast(x.message))},
+ pickFiles:()=>$('#fileIn').click(),mGo:e=>mapGo(+e.dataset.k),mSkip:e=>mapDlg(+e.dataset.k+1),remap:e=>remapDlg(e.dataset.id),cbXls,
+ agV:e=>{V.agView=e.dataset.v;render()},pPre:e=>{const p=presets()[+e.dataset.i];V.pFrom=p[1];V.pTo=p[2];$('#pFrom').value=p[1];$('#pTo').value=p[2];refreshPeriod()},
+ pMet:e=>{V.pMetric=e.dataset.v;document.querySelectorAll('[data-act=pMet]').forEach(b=>b.classList.toggle('on',b===e));if(PR)renderPeriod(PR)},
+ pCopy:()=>PR&&copy(periodText(PR)),pXls:()=>PR&&periodXls(PR),
+ cuCopy:async()=>{const L=await calls(V.cuDay);copy(`Calls update ${fD(V.cuDay)}\n`+L.map(({a,x,st})=>x?`${a.name}: ${x.called} attempted, ${x.reached} reached (${x.rate}%)`:`${a.name}: ${st||'no calls'}`).join('\n'))},
+ openAll:e=>openAllDlg(e.dataset.a,e.dataset.b),openAllGo:e=>{let n=0;for(const c of campsIn(e.dataset.a,e.dataset.b))if(c.link&&/^https:\/\//.test(c.link)){try{if(window.open(c.link,'_blank'))n++}catch(x){}}toast(n?`Opened ${n} forms`:'Your browser blocked opening them all. Click each "Open form".')},
+ goResp:()=>{closeDlg();tab='resp';render()},
+ tgtP:e=>{V.tgtPeriod=e.dataset.v;render()},tgtAdd:tgtDlg,convAdd:convDlg,tgtDel:e=>{S.targets=S.targets.filter(t=>t.id!==e.dataset.id);save('main');render()},convDel:e=>{S.conv=S.conv.filter(x=>x.id!==e.dataset.id);save('results');render()},
+ tgtXls:async()=>{const rows=V._tg||await targetRows();const ws=XLSX.utils.aoa_to_sheet([['Targets'],[TMET[V.tgtPeriod]||({camp:'Campaign to date',month:'This month',custom:'Custom'})[V.tgtPeriod]],[],['Target','Agent','From','To','Days available','Target','Achieved','% of target'],...rows.map(r=>[r.name,r.a.name,r.rg[0],r.rg[1],r.avail,r.tgt,r.got,r.p+'%'])]);await saveBook(`Targets ${TODAY()}.xlsx`,[['Targets',ws]])},
+ otAdd:otDlg,otDel:e=>{S.ot=S.ot.filter(o=>o.id!==e.dataset.id);save('ot');render()},leadAdd:leadDlg,leadDel:e=>{S.leads=S.leads.filter(l=>l.id!==e.dataset.id);save('results');render()},
+ repK:e=>{V.rep=e.dataset.v;V.repWeek=null;render()},repXls:()=>RS&&repXls(),repJson:()=>RS&&repJson(),goMonth:e=>{V.pFrom=e.dataset.a;V.pTo=e.dataset.b;V.agView='perf';tab='agents';render()},
+ lnEdit:e=>lnDlg(e.dataset.id),holAdd:()=>{openDlg(`<h3>Add public holiday</h3><div class="fg"><label class="fl">Date<input type="date" id="hD"></label><label class="fl">Name<input id="hN"></label></div><div class="row end" style="margin-top:12px"><button data-act="close">Cancel</button><button class="p" id="hGo">Add</button></div>`);$('#hGo').onclick=()=>{const d=$('#hD').value;if(!d)return;S.cfg.holidays.push({date:d,name:$('#hN').value||'Holiday'});save('main');closeDlg();render()}},
+ holDel:e=>{S.cfg.holidays=S.cfg.holidays.filter(h=>h.date!==e.dataset.d);save('main');render()},backup,pickRestore:()=>$('#restIn').click()
+};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;try{localStorage.setItem('td_tab',tab)}catch(x){}history.replaceState(null,'','#'+tab);render();return}
+ const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a)}
+ if(e.target===$('#dlg'))closeDlg();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+$('#askBtn').onclick=askDlg;$('#helpBtn').onclick=helpDlg;
+window.addEventListener('beforeunload',()=>{if(Object.keys(dirty).length)flush()});
+boot();deskInit();
+}
+</script>
+</body>
+</html>
