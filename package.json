@@ -5,6 +5,10 @@
   "description": "Team Desk: outbound team supervisor app (desktop version, works offline)",
   "main": "main.js",
   "author": "Edward Malongo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/edward25m/team-desk.git"
+  },
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
@@ -38,8 +42,18 @@
     "win": {
       "icon": "build/icon.png",
       "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
     },
     "nsis": {
