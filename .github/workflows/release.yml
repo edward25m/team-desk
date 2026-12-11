@@ -1,10 +1,12 @@
 name: Release
-# Builds the Windows installer and publishes it as a GitHub release when a
-# version tag (v1.0.0, v1.0.1, ...) is pushed. The installed app finds the
-# new release and updates itself.
+# Builds the Windows installer and publishes it as a GitHub release (tag
+# v<version>) whenever package.json changes on main, so a release is made by
+# raising "version" in package.json. The installed app finds the new release
+# and updates itself.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json']
   workflow_dispatch:
 
 permissions:

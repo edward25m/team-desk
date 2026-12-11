@@ -26,5 +26,5 @@ No records are stored in this repository: only the app's code.
 - `app/td-shim.js`: answers the page's storage, download and file calls with
   files on the PC.
 - `main.js`, `preload.js`: the Electron window, file access and updates.
-- Push a tag `vX.Y.Z` (matching `version` in package.json) to build and publish
-  a release with GitHub Actions.
+- Raise `version` in package.json and push to main: GitHub Actions builds the
+  installer and publishes release `vX.Y.Z`.
