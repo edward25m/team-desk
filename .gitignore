@@ -4,3 +4,5 @@ app/index.html
 app/vendor/
 app/fonts/
 app/icon.png
+app/page.js
+app/bg-*.jpg

@@ -21,10 +21,14 @@ No records are stored in this repository: only the app's code.
 ## How it is built
 
 - `src/team-desk.html`: the Team Desk page exactly as published in Claude.
-- `scripts/prepare.js`: makes `app/index.html` from it (desktop shim first,
-  local Excel library and fonts).
+- `src/bg-*.jpg`: the slide backgrounds for PowerPoint downloads.
+- `scripts/prepare.js`: makes `app/index.html` and `app/page.js` from it
+  (desktop shim first, local Excel and PowerPoint libraries loaded after the
+  page is drawn, local fonts, page script in its own file so Electron keeps it
+  compiled between launches).
 - `app/td-shim.js`: answers the page's storage, download and file calls with
   files on the PC.
-- `main.js`, `preload.js`: the Electron window, file access and updates.
+- `main.js`, `preload.js`: the Electron window (served as `app://teamdesk/`,
+  shown once the page has drawn), file access and updates.
 - Raise `version` in package.json and push to main: GitHub Actions builds the
   installer and publishes release `vX.Y.Z`.

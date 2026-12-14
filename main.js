@@ -1,7 +1,8 @@
 // Team Desk desktop app: a window around the same Team Desk page as the
 // Claude version, with records kept in Documents\team desk\data so it works
 // offline. Updates come from GitHub Releases when the PC is online.
-const { app, BrowserWindow, ipcMain, dialog, shell, powerMonitor } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, powerMonitor, protocol, net, nativeTheme } = require('electron');
+const { pathToFileURL } = require('url');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -11,6 +12,20 @@ const ROOT = path.join(HOME, 'Documents', 'team desk');
 const DATA = path.join(ROOT, 'data');
 
 let win = null;
+
+// The page is served as app://teamdesk/ (not file://) so its background
+// Excel reader and the PowerPoint slide backgrounds load from the app, and
+// Electron can keep its scripts compiled between launches.
+protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, codeCache: true } }]);
+const APP_DIR = path.join(__dirname, 'app');
+function serveApp() {
+  protocol.handle('app', (req) => {
+    const u = new URL(req.url);
+    const f = path.normalize(path.join(APP_DIR, decodeURIComponent(u.pathname)));
+    if (!f.startsWith(APP_DIR)) return new Response('Not found', { status: 404 });
+    return net.fetch(pathToFileURL(f).toString());
+  });
+}
 let pendingReload = false;
 const selfWrites = new Map(); // file -> time we last wrote it
 
@@ -115,19 +130,26 @@ function createWindow() {
     title: 'Team Desk',
     icon: path.join(__dirname, 'app', 'icon.png'),
     autoHideMenuBar: true,
-    backgroundColor: '#f3f5f7',
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: true }
+    show: false, // shown as soon as the page has drawn, so no white flash
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#0f161c' : '#f3f5f7',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: true,
+      v8CacheOptions: 'bypassHeatCheck' // keep the page's code compiled between launches
+    }
   });
+  const show = () => { if (win && !win.isVisible()) win.show(); };
+  win.once('ready-to-show', show);
+  setTimeout(show, 2500); // never wait longer than this to show the window
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (e, url) => {
-    if (!url.startsWith('file:')) { e.preventDefault(); if (/^https:\/\//i.test(url)) shell.openExternal(url); }
+    if (!url.startsWith('app://teamdesk/')) { e.preventDefault(); if (/^https:\/\//i.test(url)) shell.openExternal(url); }
   });
   win.on('blur', () => { if (pendingReload) reloadSoon(); });
   win.on('closed', () => { win = null; });
-  win.loadFile(path.join(__dirname, 'app', 'index.html'));
+  win.loadURL('app://teamdesk/index.html');
 }
 
 if (!app.requestSingleInstanceLock()) {
@@ -136,8 +158,9 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(() => {
     app.setAppUserModelId('mw.tnm.teamdesk');
+    serveApp();
     createWindow();
-    watchData();
+    setTimeout(watchData, 3000); // after the window is up
     setInterval(() => { if (pendingReload && win && powerMonitor.getSystemIdleTime() >= 20) reloadSoon(); }, 5000);
     setupUpdates();
   });

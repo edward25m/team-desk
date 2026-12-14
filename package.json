@@ -1,7 +1,7 @@
 {
   "name": "team-desk",
   "productName": "Team Desk",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Team Desk: outbound team supervisor app (desktop version, works offline)",
   "main": "main.js",
   "author": "Edward Malongo",
@@ -25,6 +25,7 @@
     "@fontsource/figtree": "^5.3.1",
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
+    "pptxgenjs": "^3.12.0",
     "xlsx-js-style": "1.2.0"
   },
   "build": {
@@ -74,6 +75,9 @@
         "repo": "team-desk",
         "releaseType": "draft"
       }
+    ],
+    "electronLanguages": [
+      "en-US"
     ]
   }
 }
