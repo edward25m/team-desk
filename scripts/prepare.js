@@ -55,10 +55,10 @@ html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.c
 swap(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, links.join('\n'), 'the Google Fonts link');
 
 // 4. the page's own script in its own file (Electron caches it compiled)
-const open = html.lastIndexOf('<script>\n');
+const open = html.lastIndexOf('<script>');
 const close = html.lastIndexOf('</script>');
 if (open < 0 || close < open) throw new Error('prepare: could not find the page script');
-fs.writeFileSync(path.join(app, 'page.js'), html.slice(open + '<script>\n'.length, close));
+fs.writeFileSync(path.join(app, 'page.js'), html.slice(open + '<script>'.length, close));
 html = html.slice(0, open) + '<script src="page.js"></script>' + html.slice(close + '</script>'.length);
 
 // 5. icon for the window, slide backgrounds for PowerPoint downloads
